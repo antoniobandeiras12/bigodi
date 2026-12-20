@@ -5303,3 +5303,1619 @@ html, body {
 html {
   touch-action: manipulation;
 }
+
+/* Enriched Simulator Card (Stepper + Dual Info Boxes) */
+.sim-subtext {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.sim-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sim-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sim-step-dot.active {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.sim-step-line {
+  flex: 1;
+  height: 2px;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.sim-big-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.sim-big-amount {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.sim-info-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sim-info-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.sim-info-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.sim-info-box strong {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sim-info-box.highlight {
+  background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+  border-color: rgba(26, 86, 219, 0.22);
+}
+
+.sim-info-box.highlight strong {
+  color: var(--primary);
+}
+
+/* Single-line aligned simulator info boxes */
+.sim-info-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 11px;
+}
+
+.sim-info-box strong {
+  font-size: clamp(0.82rem, 3.4vw, 0.95rem);
+  white-space: nowrap;
+}
+
+/* Single-line optimized top banner */
+.top-banner {
+  padding: 7px 0;
+}
+
+.top-banner p {
+  font-size: clamp(0.74rem, 3.2vw, 0.85rem);
+  white-space: nowrap;
+}
+
+/* Rounded Promo Hero Banner Above Simulator */
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-stack .simulator-card {
+  order: 0 !important;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-banner-card {
+  background: linear-gradient(135deg, #0b1f3a 0%, #1a56db 58%, #00b87c 100%);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 28px 26px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(11, 31, 58, 0.22);
+}
+
+.hb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.hero-banner-left h1 {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.16;
+  margin-bottom: 12px;
+}
+
+.hb-amount-highlight {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--navy);
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.hb-sub {
+  color: #e2e8f0;
+  font-size: 0.98rem;
+  margin-bottom: 18px;
+  max-width: 480px;
+}
+
+.hb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hb-chip {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+}
+
+.hero-banner-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.hb-photo-frame {
+  width: 100%;
+  max-width: 290px;
+  height: 270px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.hb-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.hb-spei-toast {
+  position: absolute;
+  bottom: 14px;
+  right: 4px;
+  background: #ffffff;
+  color: var(--navy);
+  padding: 9px 13px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 12px 28px rgba(7, 20, 38, 0.3);
+}
+
+.hb-toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--navy);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-spei-toast strong {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.hb-spei-toast span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 780px) {
+  .hero-banner-card {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    border-radius: 24px;
+    gap: 16px;
+  }
+
+  .hb-photo-frame {
+    max-width: 100%;
+    height: 210px;
+  }
+
+  .hb-spei-toast {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* Full-Bleed Hero Banner (Top & Sides Flush, Rounded Bottom Only) */
+.hero-full-wrap {
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
+  padding-bottom: 44px;
+}
+
+.hero-banner-full {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 20px 44px rgba(11, 31, 58, 0.2);
+}
+
+.hero-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  z-index: 0;
+}
+
+.hero-banner-full::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 25, 52, 0.55) 0%, rgba(11, 31, 58, 0.22) 55%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-banner-overlay {
+  position: relative;
+  z-index: 2;
+  padding-top: 34px;
+  padding-bottom: 38px;
+}
+
+.hero-banner-copy {
+  max-width: 560px;
+  color: #ffffff;
+}
+
+.hero-banner-copy h1 {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 3.8vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-sim-wrap {
+  margin-top: 24px;
+}
+
+.hero-sim-wrap .simulator-card {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .hero-banner-full {
+    min-height: 470px;
+    border-radius: 0 0 26px 26px;
+    align-items: flex-start;
+  }
+
+  .hero-banner-bg {
+    object-position: 72% bottom;
+  }
+
+  .hero-banner-full::after {
+    background: linear-gradient(180deg, rgba(8, 25, 52, 0.65) 0%, rgba(8, 25, 52, 0.25) 58%, transparent 100%);
+  }
+
+  .hero-banner-overlay {
+    padding-top: 24px;
+    padding-bottom: 190px;
+  }
+
+  .hero-banner-copy .hb-sub {
+    max-width: 75%;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-banner-copy .hb-chips {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* Preserve Original Image Proportions & Never Crop SPEI Notification */
+.hero-banner-full {
+  min-height: 0;
+  background: linear-gradient(115deg, #002b8f 0%, #0b4fd6 48%, #00d678 100%);
+  border-radius: 0 0 28px 28px;
+}
+
+.hero-banner-bg {
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+.hero-banner-full::after {
+  background: linear-gradient(90deg, rgba(0, 32, 110, 0.45) 0%, rgba(0, 32, 110, 0.12) 48%, transparent 75%);
+}
+
+.hero-banner-overlay {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.hero-banner-copy {
+  max-width: 500px;
+}
+
+.hero-banner-copy h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  margin-bottom: 12px;
+}
+
+.hb-amount-highlight {
+  background: #ffffff;
+  color: #0b1f3a;
+  padding: 1px 11px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.hero-banner-copy .hb-sub {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.96rem;
+  line-height: 1.48;
+  margin-bottom: 16px;
+}
+
+.hero-banner-copy .hb-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.hero-banner-copy .hb-chip {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b1f3a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+  .hero-banner-full {
+    display: block;
+    min-height: 0;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-banner-bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .hero-banner-full::after {
+    background: linear-gradient(180deg, rgba(0, 26, 92, 0.42) 0%, rgba(0, 26, 92, 0.08) 55%, transparent 100%);
+  }
+
+  .hero-banner-overlay {
+    position: absolute;
+    inset: 0 0 auto 0;
+    padding: 18px 16px 0;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(1.38rem, 5.8vw, 1.75rem);
+    margin-bottom: 8px;
+  }
+
+  .hero-banner-copy .hb-sub {
+    max-width: 62%;
+    font-size: 0.8rem;
+    line-height: 1.38;
+    margin-bottom: 12px;
+  }
+
+  .hero-banner-copy .hb-chips {
+    gap: 5px;
+  }
+
+  .hero-banner-copy .hb-chip {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+}
+
+/* Larger Hero Banner Typography */
+.hero-banner-copy h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 14px;
+}
+
+.hero-banner-copy .hb-sub {
+  font-size: 1.06rem;
+  margin-bottom: 20px;
+}
+
+.hero-banner-copy .hb-chip {
+  font-size: 0.88rem;
+  padding: 7px 15px;
+}
+
+@media (max-width: 720px) {
+  .hero-banner-copy h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.05rem);
+    margin-bottom: 10px;
+  }
+
+  .hero-banner-copy .hb-sub {
+    max-width: 68%;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .hero-banner-copy .hb-chip {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+}
+
+/* Desktop Widescreen Banner + Embedded Simulator */
+@media (min-width: 961px) {
+  .hero-full-wrap {
+    padding-bottom: 0;
+  }
+
+  .hero-banner-full {
+    min-height: 540px;
+    border-radius: 0 0 34px 34px;
+  }
+
+  .hero-banner-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .hero-banner-overlay {
+    padding-top: 38px;
+    padding-bottom: 42px;
+  }
+
+  .hero-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 36px;
+    align-items: center;
+    padding-right: 170px;
+  }
+
+  .hero-banner-copy {
+    max-width: 520px;
+  }
+
+  .hero-sim-card {
+    width: 100%;
+    margin: 0;
+    color: var(--text);
+  }
+}
+
+/* Mobile / Tablet: Simulator sits cleanly below the banner */
+@media (max-width: 960px) {
+  .hero-banner-full {
+    display: block;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .hero-banner-full::after {
+    display: none;
+  }
+
+  .hero-banner-bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 18px 38px rgba(11, 31, 58, 0.2);
+  }
+
+  .hero-banner-overlay {
+    position: static;
+    padding: 0 14px;
+  }
+
+  .hero-banner-copy {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    right: 16px;
+    z-index: 3;
+    max-width: none;
+  }
+
+  .hero-sim-card {
+    margin-top: 18px;
+  }
+}
+
+/* Keep Desktop Banner at Exact Original Aspect Ratio (No Stretching or Cropping) */
+@media (min-width: 961px) {
+  .hero-banner-full {
+    display: block;
+    min-height: 0;
+  }
+
+  .hero-banner-full picture {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-banner-bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+  }
+
+  .hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .hero-banner-grid {
+    width: 100%;
+    grid-template-columns: 1fr 390px;
+    gap: 24px;
+    padding-right: 210px;
+  }
+
+  .hero-sim-card {
+    padding: 20px 22px;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 14px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 14px;
+  }
+}
+
+/* Desktop Banner Layout: Text Left, Larger Simulator Centered, Model Right */
+@media (min-width: 961px) {
+  .hero-banner-overlay {
+    max-width: 1360px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero-banner-grid {
+    grid-template-columns: 1fr 450px 1fr;
+    gap: 28px;
+    padding-right: 0;
+    align-items: center;
+  }
+
+  .hero-banner-copy {
+    grid-column: 1;
+    justify-self: start;
+    max-width: 410px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  }
+
+  .hero-sim-card {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    padding: 26px 26px;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.25rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 18px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 18px;
+  }
+}
+
+/* Keep Desktop Banner at Exact Original Aspect Ratio (No Stretching or Cropping) */
+@media (min-width: 961px) {
+  .hero-banner-full {
+    display: block;
+    min-height: 0;
+  }
+
+  .hero-banner-full picture {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-banner-bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+  }
+
+  .hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .hero-banner-grid {
+    width: 100%;
+    grid-template-columns: 1fr 390px;
+    gap: 24px;
+    padding-right: 210px;
+  }
+
+  .hero-sim-card {
+    padding: 20px 22px;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 14px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 14px;
+  }
+}
+
+/* Desktop Banner Layout: Text Left, Larger Simulator Centered, Model Right */
+@media (min-width: 961px) {
+  .hero-banner-overlay {
+    max-width: 1360px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero-banner-grid {
+    grid-template-columns: 1fr 450px 1fr;
+    gap: 28px;
+    padding-right: 0;
+    align-items: center;
+  }
+
+  .hero-banner-copy {
+    grid-column: 1;
+    justify-self: start;
+    max-width: 410px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  }
+
+  .hero-sim-card {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    padding: 26px 26px;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.25rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 18px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 18px;
+  }
+}
+
+/* Slim Original-Ratio Desktop Banner + Visible Bottom Curve + Pro Pillars */
+@media (min-width: 961px) {
+  .hero-full-wrap {
+    padding-bottom: 48px;
+  }
+
+  .hero-banner-full {
+    border-radius: 0 0 36px 36px;
+    box-shadow: 0 18px 42px rgba(11, 31, 58, 0.18);
+  }
+
+  .hero-banner-overlay {
+    max-width: 1160px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero-banner-copy {
+    max-width: 520px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  }
+
+  .hero-sim-wrap {
+    margin-top: 28px;
+  }
+
+  .hero-sim-card {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 26px 28px;
+  }
+}
+
+.pro-pillars-section {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.pro-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pro-pillar-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pro-pillar-card:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-color: rgba(26, 86, 219, 0.28);
+  box-shadow: 0 14px 30px rgba(11, 31, 58, 0.08);
+}
+
+.pro-pillar-card .sp-opt-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+}
+
+.pro-pillar-card h3 {
+  font-size: 1.04rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.pro-pillar-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .pro-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .pro-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop: Compact Centered Simulator INSIDE Original-Ratio Slim Banner + Bottom Space */
+@media (min-width: 961px) {
+  .hero-full-wrap {
+    padding-bottom: 34px;
+    background: #f8fafc;
+  }
+
+  .hero-banner-full {
+    border-radius: 0 0 34px 34px;
+    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.16);
+  }
+
+  .hero-banner-overlay {
+    max-width: 1320px;
+    padding: 14px 28px;
+  }
+
+  .hero-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr 410px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .hero-banner-copy {
+    grid-column: 1;
+    justify-self: start;
+    max-width: 390px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+    margin-bottom: 8px;
+  }
+
+  .hero-banner-copy .hb-sub {
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-sim-card {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 18px;
+  }
+
+  .hero-sim-card .simulator-header {
+    margin-bottom: 10px;
+  }
+
+  .hero-sim-card .simulator-header h2 {
+    font-size: 1.18rem;
+  }
+
+  .hero-sim-card .sim-stepper {
+    margin-bottom: 10px;
+  }
+
+  .hero-sim-card .sim-step-dot {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 10px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 12px;
+  }
+
+  .hero-sim-card .sim-info-box {
+    padding: 8px 10px;
+  }
+
+  .hero-sim-card .btn-lg {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+
+  .hero-sim-card .sim-disclaimer {
+    margin-top: 8px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================================
+   HERO SECTION REVISION — Preserves Original Background Image & 3-Area Balance
+   ========================================================================== */
+.hero-banner-full::after {
+  display: none !important;
+}
+
+.hero-banner-copy .hb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0b1f3a;
+  box-shadow: 0 6px 18px rgba(7, 20, 38, 0.14);
+}
+
+/* Metrics Bar Refinement */
+.metrics-bar {
+  padding: 34px 0;
+  background: #0b1f3a;
+}
+
+.metric-item strong {
+  font-size: clamp(1.65rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+  color: #2ee06a;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.metric-item span {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+@media (min-width: 961px) {
+  .hero-full-wrap {
+    padding-bottom: 0;
+    background: #ffffff;
+  }
+
+  .hero-banner-full {
+    position: relative;
+    min-height: 520px;
+    border-radius: 0 0 34px 34px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 20px 44px rgba(11, 31, 58, 0.16);
+  }
+
+  .hero-banner-full picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-banner-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  .hero-banner-overlay {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 32px 36px;
+    z-index: 2;
+  }
+
+  .hero-banner-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 395px) 425px minmax(220px, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hero-banner-copy {
+    grid-column: 1;
+    max-width: 100%;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
+    line-height: 1.13;
+    margin-bottom: 14px;
+  }
+
+  .hero-banner-copy .hb-sub {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    max-width: 390px;
+  }
+
+  .hero-banner-copy .hb-chips {
+    gap: 8px;
+  }
+
+  .hero-banner-copy .hb-chip {
+    font-size: 0.84rem;
+    padding: 7px 14px;
+  }
+
+  /* Larger Premium Simulator Card (~40% more presence) */
+  .hero-sim-card {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    padding: 26px 26px 22px;
+    border-radius: 22px;
+    box-shadow: 0 26px 56px rgba(7, 20, 38, 0.24);
+  }
+
+  .hero-sim-card .simulator-header {
+    margin-bottom: 14px;
+  }
+
+  .hero-sim-card .simulator-header h2 {
+    font-size: 1.38rem;
+  }
+
+  .hero-sim-card .sim-stepper {
+    margin-bottom: 16px;
+  }
+
+  .hero-sim-card .sim-step-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 0.78rem;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 16px;
+  }
+
+  .hero-sim-card input[type="range"] {
+    height: 10px;
+  }
+
+  .hero-sim-card input[type="range"]::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .hero-sim-card .sim-info-box {
+    padding: 12px 14px;
+  }
+
+  .hero-sim-card .btn-lg {
+    padding: 15px 22px;
+    font-size: 1.02rem;
+  }
+
+  .hero-sim-card .sim-disclaimer {
+    margin-top: 12px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-banner-full {
+    min-height: 560px;
+  }
+
+  .hero-banner-overlay {
+    max-width: 1460px;
+    padding: 36px 44px;
+  }
+
+  .hero-banner-grid {
+    grid-template-columns: minmax(340px, 440px) 460px minmax(280px, 1fr);
+    gap: 32px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(2.35rem, 3vw, 3.05rem);
+  }
+
+  .hero-banner-copy .hb-sub {
+    font-size: 1.06rem;
+    max-width: 430px;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.45rem;
+  }
+}
+
+@media (min-width: 1760px) {
+  .hero-banner-full {
+    min-height: 610px;
+  }
+
+  .hero-banner-overlay {
+    max-width: 1620px;
+  }
+
+  .hero-banner-grid {
+    grid-template-columns: minmax(380px, 470px) 480px minmax(320px, 1fr);
+    gap: 44px;
+  }
+}
+
+/* Restore Zero-Crop Original Image Proportions on Desktop */
+@media (min-width: 961px) {
+  .hero-full-wrap {
+    padding-bottom: 28px;
+    background: #f8fafc;
+  }
+
+  .hero-banner-full {
+    display: block;
+    min-height: 0 !important;
+    border-radius: 0 0 34px 34px;
+    overflow: hidden;
+  }
+
+  .hero-banner-full picture {
+    position: relative !important;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-banner-bg {
+    position: relative !important;
+    display: block;
+    width: 100%;
+    height: auto !important;
+    object-fit: fill !important;
+  }
+
+  .hero-banner-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex;
+    align-items: center;
+    padding: 16px 36px !important;
+  }
+
+  .hero-banner-grid {
+    width: 100%;
+    grid-template-columns: minmax(280px, 410px) 415px minmax(220px, 1fr);
+    gap: 22px;
+  }
+
+  .hero-sim-card {
+    padding: 18px 22px !important;
+  }
+
+  .hero-sim-card .simulator-header {
+    margin-bottom: 10px !important;
+  }
+
+  .hero-sim-card .sim-stepper {
+    margin-bottom: 10px !important;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 1.95rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-sim-card .sim-control {
+    margin-bottom: 12px !important;
+  }
+
+  .hero-sim-card .sim-info-boxes {
+    margin-bottom: 12px !important;
+  }
+
+  .hero-sim-card .sim-info-box {
+    padding: 9px 12px !important;
+  }
+
+  .hero-sim-card .btn-lg {
+    padding: 13px 18px !important;
+    font-size: 0.96rem !important;
+  }
+
+  .hero-sim-card .sim-disclaimer {
+    margin-top: 8px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-banner-grid {
+    grid-template-columns: minmax(320px, 440px) 445px minmax(260px, 1fr);
+    gap: 28px;
+  }
+
+  .hero-sim-card {
+    padding: 22px 24px !important;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.2rem !important;
+  }
+}
+
+/* Desktop Fine-Tuning: True Center Simulator (Larger) + Balanced Left Copy */
+@media (min-width: 961px) {
+  .hero-banner-overlay {
+    max-width: 100% !important;
+    padding: 18px 48px !important;
+  }
+
+  .hero-banner-grid {
+    display: grid;
+    grid-template-columns: 1fr 455px 1fr !important;
+    gap: 28px !important;
+    align-items: center;
+  }
+
+  .hero-banner-copy {
+    grid-column: 1;
+    justify-self: end;
+    width: 100%;
+    max-width: 430px;
+    padding-right: 8px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
+  }
+
+  .hero-sim-card {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    padding: 24px 26px !important;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.3rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hero-sim-card .sim-info-box {
+    padding: 11px 14px !important;
+  }
+
+  .hero-sim-card .btn-lg {
+    padding: 14px 20px !important;
+    font-size: 1rem !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-banner-overlay {
+    padding: 22px 64px !important;
+  }
+
+  .hero-banner-grid {
+    grid-template-columns: 1fr 490px 1fr !important;
+    gap: 36px !important;
+  }
+
+  .hero-banner-copy {
+    max-width: 470px;
+  }
+
+  .hero-banner-copy h1 {
+    font-size: clamp(2.35rem, 3vw, 3.05rem);
+  }
+
+  .hero-sim-card {
+    padding: 28px 28px !important;
+  }
+
+  .hero-sim-card .sim-big-amount {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Footer White Logo & Legal Pages Typography */
+.footer-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.footer-mini-badges a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-mini-badges a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.legal-doc-card {
+  padding: 36px 32px;
+}
+
+.legal-doc-card h1 {
+  font-size: 1.85rem;
+  color: var(--navy);
+  margin: 8px 0 6px;
+}
+
+.legal-updated {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-doc-card h2 {
+  font-size: 1.12rem;
+  color: var(--navy);
+  margin: 22px 0 8px;
+}
+
+.legal-doc-card p,
+.legal-doc-card li {
+  font-size: 0.94rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.legal-doc-card ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+
+/* Professional Institutional Legal Pages */
+.legal-hero {
+  background: linear-gradient(135deg, #0b1f3a 0%, #153156 100%);
+  color: #ffffff;
+  padding: 36px 0 40px;
+}
+
+.legal-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.legal-breadcrumb a {
+  color: #93c5fd;
+}
+
+.legal-breadcrumb a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.legal-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin: 0 0 8px;
+}
+
+.legal-hero p {
+  color: #cbd5e1;
+  font-size: 0.96rem;
+  max-width: 680px;
+  margin: 0;
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.legal-sidebar {
+  position: sticky;
+  top: 92px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-sidebar h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.legal-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.legal-toc a {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.legal-toc a:hover {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.legal-related {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-related a {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.legal-callout {
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+  color: #1e3a8a;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 0.86rem;
+}
+
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+
+.legal-table th {
+  background: #f8fafc;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .legal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-sidebar {
+    position: static;
+  }
+}
+
+/* Clean Symmetrical 2x2 / 4-col Trust Footer Grid */
+.verify-trust-footer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.trust-seal {
+  justify-content: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.trust-seal svg {
+  color: var(--cta);
+  flex-shrink: 0;
+}
+
+/* Keep duotone icons crisp when option card/row is selected */
+.sp-option-card.selected .sp-opt-icon,
+.sp-option-row.selected .sp-opt-icon {
+  background: #ffffff !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  box-shadow: 0 4px 12px rgba(26, 86, 219, 0.16);
+}

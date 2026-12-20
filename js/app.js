@@ -1,15 +1,11 @@
 (() => {
-  const MONTHLY_RATE = 0.0085; // 0.85% tasa mensual mínima
-
   let selectedAmount = 5000;
-  let selectedMonths = 6;
+  const DEFAULT_MONTHS = 48;
+  const MONTHLY_RATE = 0.0085;
 
   const amountRange = document.getElementById('amount-range');
   const amountDisplay = document.getElementById('amount-display');
-  const termDisplay = document.getElementById('term-display');
-  const monthlyPaymentEl = document.getElementById('monthly-payment');
-  const totalPaymentEl = document.getElementById('total-payment');
-  const termPills = document.querySelectorAll('.term-pill');
+  const monthlyPreview = document.getElementById('monthly-preview');
 
   const formatMXN = (value) =>
     new Intl.NumberFormat('es-MX', {
@@ -18,32 +14,21 @@
       maximumFractionDigits: 0,
     }).format(value);
 
-  const calculateLoan = () => {
-    const factor = Math.pow(1 + MONTHLY_RATE, selectedMonths);
-    const monthly = (selectedAmount * MONTHLY_RATE * factor) / (factor - 1);
-    const total = monthly * selectedMonths;
-
+  const updateAmount = () => {
     if (amountDisplay) amountDisplay.textContent = `${formatMXN(selectedAmount)} MXN`;
-    if (termDisplay) termDisplay.textContent = `${selectedMonths} meses`;
-    if (monthlyPaymentEl) monthlyPaymentEl.textContent = `${formatMXN(Math.round(monthly))} MXN`;
-    if (totalPaymentEl) totalPaymentEl.textContent = `${formatMXN(Math.round(total))} MXN`;
+    if (monthlyPreview) {
+      const factor = Math.pow(1 + MONTHLY_RATE, DEFAULT_MONTHS);
+      const monthly = Math.round((selectedAmount * MONTHLY_RATE * factor) / (factor - 1));
+      monthlyPreview.textContent = `${DEFAULT_MONTHS}x ${formatMXN(monthly)} MXN`;
+    }
   };
 
   if (amountRange) {
     amountRange.addEventListener('input', (e) => {
       selectedAmount = Number(e.target.value);
-      calculateLoan();
+      updateAmount();
     });
   }
-
-  termPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      termPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      selectedMonths = Number(pill.dataset.months);
-      calculateLoan();
-    });
-  });
 
   // Mobile Menu
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -79,7 +64,7 @@
   const goToVerification = (modality) => {
     const query = new URLSearchParams({
       monto: String(selectedAmount),
-      plazo: String(selectedMonths),
+      plazo: String(DEFAULT_MONTHS),
     });
     if (modality) query.set('modalidad', modality);
     window.location.href = `inicio/solicitud.html?${query.toString()}`;
@@ -95,5 +80,5 @@
     goToVerification();
   });
 
-  calculateLoan();
+  updateAmount();
 })();

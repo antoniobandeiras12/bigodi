@@ -1,5 +1,6 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-MX">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,20 +11,23 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:title" content="SúperPeso México | Préstamos Personales en Línea por SPEI" />
-  <meta property="og:description" content="Solicita tu préstamo personal en línea en México desde ,000 hasta ,000 MXN. Respuesta rápida y depósito inmediato vía SPEI." />
+  <meta property="og:description"
+    content="Solicita tu préstamo personal en línea en México desde ,000 hasta ,000 MXN. Respuesta rápida y depósito inmediato vía SPEI." />
   <title>SúperPeso México | Préstamos Personales en Línea Rápidos por SPEI</title>
-  <meta name="description" content="Solicita tu préstamo personal en línea en México desde $1,000 hasta $20,000 MXN. Respuesta en minutos y depósito directo a tu cuenta vía SPEI." />
+  <meta name="description"
+    content="Solicita tu préstamo personal en línea en México desde $1,000 hasta $20,000 MXN. Respuesta en minutos y depósito directo a tu cuenta vía SPEI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <!-- Top Security / Promo Banner -->
   <div class="top-banner">
     <div class="container top-banner-inner">
-      <span class="badge-pill">100% Seguro</span>
-      <p>¡Nunca pedimos depósitos ni comisiones por adelantado! Recibe tu dinero directo vía <strong>SPEI</strong>.</p>
+      <p>Cero anticipos • Depósito inmediato vía <strong>SPEI</strong></p>
     </div>
   </div>
 
@@ -44,7 +48,8 @@
       <div class="nav-actions">
         <button type="button" class="btn btn-ghost" id="btn-login">Mi cuenta</button>
         <button type="button" class="btn btn-primary open-apply-modal">Solicitar ahora</button>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú"
+          aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -64,107 +69,100 @@
 
   <main>
     <!-- Hero Section + Loan Simulator -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="dot"></span>
-            Préstamos en línea en todo México
-          </div>
-          <h1>Tu préstamo personal en minutos, <span class="highlight">sin filas ni complicaciones</span></h1>
-          <p class="hero-subtitle">
-            Simula tu crédito desde <strong>$1,000 hasta $20,000 MXN</strong> y recibe el dinero directo en tu cuenta bancaria vía <strong>SPEI</strong>. Evaluamos tu perfil incluso si tienes historial limitado en Buró de Crédito.
-          </p>
+    <section class="hero-full-wrap">
+      <!-- Full-Bleed Top Banner (rounded only at bottom) -->
+      <div class="hero-banner-full">
+        <picture>
+          <source media="(min-width: 961px)" srcset="assets/hero-banner-desktop.jpg" />
+          <img src="assets/hero-banner.jpg" alt="Crédito personal SúperPeso México" class="hero-banner-bg" fetchpriority="high" decoding="async" />
+        </picture>
 
-          <div class="hero-trust-list">
-            <div class="trust-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Respuesta en 3 minutos
-            </div>
-            <div class="trust-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Depósito inmediato SPEI
-            </div>
-            <div class="trust-chip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              100% digital con tu INE
-            </div>
-          </div>
+        <div class="container hero-banner-overlay">
+          <div class="hero-banner-grid">
+            <div class="hero-banner-copy">
+              <h1>
+                Hasta <span class="hb-amount-highlight">$30,000 MXN</span><br />
+                en tu cuenta hoy.
+              </h1>
 
-          <div class="hero-rating">
-            <div class="stars" aria-label="4.8 de 5 estrellas">★★★★★</div>
-            <span><strong>4.8/5</strong> basado en +18,400 clientes en México</span>
-          </div>
+              <p class="hb-sub">
+                Simula sin salir de casa y recibe vía SPEI. Crédito rápido, con mensualidades que caben en tu bolsillo.
+              </p>
 
-          <div class="hero-photo-card">
-            <img src="assets/hero-person.jpg" alt="Cliente mexicana sonriendo con su celular tras recibir su préstamo SúperPeso" />
-            <div class="floating-spei-badge">
-              <span class="spei-dot"></span>
-              <div>
-                <strong>SPEI recibido • +$8,000 MXN</strong>
-                <span>Hace 4 min • Sin filas</span>
+              <div class="hb-chips">
+                <span class="hb-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b87c" opacity="0.16"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#00b87c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Buró flexible
+                </span>
+                <span class="hb-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b87c" opacity="0.16"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#00b87c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Sin aval
+                </span>
+                <span class="hb-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b87c" opacity="0.16"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#00b87c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  SPEI en 10 min
+                </span>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Interactive Loan Simulator Card -->
-        <div class="simulator-card" id="simulador">
-          <div class="simulator-header">
-            <h2>Simula tu préstamo</h2>
-            <span class="sim-badge">Sin compromiso</span>
-          </div>
-
-          <div class="sim-control">
-            <div class="sim-label-row">
-              <label for="amount-range">¿Cuánto dinero necesitas?</label>
-              <span class="sim-value" id="amount-display">$5,000 MXN</span>
-            </div>
-            <input type="range" id="amount-range" min="1000" max="20000" step="500" value="5000" aria-label="Monto del préstamo en pesos mexicanos" />
-            <div class="sim-bounds">
-              <span>$1,000</span>
-              <span>$20,000</span>
-            </div>
-          </div>
-
-          <div class="sim-control">
-            <div class="sim-label-row">
-              <label>¿En cuánto tiempo quieres pagar?</label>
-              <span class="sim-value-sub" id="term-display">6 meses</span>
-            </div>
-            <div class="term-pills" role="group" aria-label="Plazo del préstamo">
-              <button type="button" class="term-pill" data-months="3">3 meses</button>
-              <button type="button" class="term-pill active" data-months="6">6 meses</button>
-              <button type="button" class="term-pill" data-months="9">9 meses</button>
-              <button type="button" class="term-pill" data-months="12">12 meses</button>
-            </div>
-          </div>
-
-          <div class="sim-summary">
-            <div class="sim-summary-main">
-              <span>Pago mensual estimado</span>
-              <strong id="monthly-payment">$1,015 MXN</strong>
-            </div>
-            <div class="sim-summary-details">
-              <div>
-                <span>Total estimado a pagar</span>
-                <strong id="total-payment">$6,090 MXN</strong>
+            <!-- Interactive Loan Simulator Card (Centered inside banner on desktop, below on mobile) -->
+            <div class="simulator-card hero-sim-card" id="simulador">
+              <div class="simulator-header">
+                <div>
+                  <h2>Simula ahora</h2>
+                  <p class="sim-subtext">Arrastra y calcula tu crédito estimado.</p>
+                </div>
+                <span class="sim-badge">Sin compromiso</span>
               </div>
-              <div>
-                <span>Tasa mensual desde</span>
-                <strong id="rate-display">0.85%</strong>
+
+              <div class="sim-stepper" aria-hidden="true">
+                <span class="sim-step-dot active">1</span>
+                <span class="sim-step-line"></span>
+                <span class="sim-step-dot">2</span>
+                <span class="sim-step-line"></span>
+                <span class="sim-step-dot">3</span>
               </div>
+
+              <div class="sim-control">
+                <label for="amount-range" class="sim-big-label">Monto que quieres simular</label>
+                <div class="sim-big-amount" id="amount-display">$5,000 MXN</div>
+                <input type="range" id="amount-range" min="1000" max="30000" step="500" value="5000"
+                  aria-label="Monto del préstamo en pesos mexicanos" />
+                <div class="sim-bounds">
+                  <span>$1,000</span>
+                  <span>$30,000</span>
+                </div>
+              </div>
+
+              <div class="sim-info-boxes">
+                <div class="sim-info-box">
+                  <span>Mensualidades</span>
+                  <strong id="monthly-preview">48x $127 MXN</strong>
+                </div>
+                <div class="sim-info-box highlight">
+                  <span>Tasa</span>
+                  <strong>desde 0.85%/mes</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-cta btn-block btn-lg open-apply-modal" id="sim-apply-btn">
+                Simular y solicitar
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <p class="sim-disclaimer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  style="vertical-align:-2px;margin-right:4px;">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                Simulación informativa sujeta a evaluación crediticia.
+              </p>
             </div>
           </div>
-
-          <button type="button" class="btn btn-cta btn-block open-apply-modal" id="sim-apply-btn">
-            ¡Quiero mi préstamo!
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-
-          <p class="sim-disclaimer">
-            *Cálculo informativo sujeto a evaluación crediticia. Sin penalización por pago anticipado.
-          </p>
         </div>
       </div>
     </section>
@@ -206,6 +204,51 @@
       </div>
     </section>
 
+    <!-- Experience, Professionalism & Ease of Credit Section -->
+    <section class="section pro-pillars-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Experiencia y respaldo</span>
+          <h2>Crédito profesional, rápido y sin complicaciones</h2>
+          <p>Combinamos tecnología financiera de última generación con atención humana para darte una respuesta justa en minutos.</p>
+        </div>
+
+        <div class="pro-pillars-grid">
+          <article class="pro-pillar-card">
+            <span class="sp-opt-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1a56db" opacity="0.14"/><path d="M13 3L5 14h6l-1 7 9-11h-6l0-7z" fill="#00b87c" stroke="#1a56db" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Facilidad 100% digital</h3>
+            <p>Solicita desde tu celular en 3 minutos con tu CURP, sin filas en sucursal ni papeleo físico.</p>
+          </article>
+
+          <article class="pro-pillar-card">
+            <span class="sp-opt-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" fill="#00b87c" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#00b87c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Seguridad bancaria</h3>
+            <p>Cifrado SSL 256-bit, validación biométrica facial y transferencias directas vía SPEI Banxico.</p>
+          </article>
+
+          <article class="pro-pillar-card">
+            <span class="sp-opt-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>+6 años de experiencia</h3>
+            <p>Más de 500 mil solicitudes evaluadas en los 32 estados de México con tasa transparente.</p>
+          </article>
+
+          <article class="pro-pillar-card">
+            <span class="sp-opt-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M2.5 10h19" stroke="#1a56db" stroke-width="1.8"/><rect x="5.5" y="13.5" width="5" height="2.2" rx="1" fill="#00b87c"/></svg>
+            </span>
+            <h3>Condiciones claras</h3>
+            <p>Conoces tu mensualidad, tasa desde 0.85% y fecha de pago antes de firmar. Cero anticipos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- How It Works -->
     <section class="section" id="como-funciona">
       <div class="container">
@@ -219,19 +262,22 @@
           <article class="step-card">
             <div class="step-number">1</div>
             <h3>Elige monto y llena tu solicitud</h3>
-            <p>Selecciona cuánto necesitas en el simulador y completa tus datos básicos con tu INE y CURP en menos de 3 minutos.</p>
+            <p>Selecciona cuánto necesitas en el simulador y completa tus datos básicos con tu INE y CURP en menos de 3
+              minutos.</p>
           </article>
 
           <article class="step-card">
             <div class="step-number">2</div>
             <h3>Evaluación instantánea</h3>
-            <p>Nuestro sistema analiza tu perfil al momento para darte la mejor oferta disponible, incluso si trabajas por tu cuenta.</p>
+            <p>Nuestro sistema analiza tu perfil al momento para darte la mejor oferta disponible, incluso si trabajas
+              por tu cuenta.</p>
           </article>
 
           <article class="step-card">
             <div class="step-number">3</div>
             <h3>Recibe tu dinero por SPEI</h3>
-            <p>Acepta tu contrato digital desde tu celular y recibe la transferencia directa a tu cuenta bancaria en minutos.</p>
+            <p>Acepta tu contrato digital desde tu celular y recibe la transferencia directa a tu cuenta bancaria en
+              minutos.</p>
           </article>
         </div>
       </div>
@@ -243,12 +289,13 @@
         <div class="section-header">
           <span class="section-tag">Hecho para tu vida diaria</span>
           <h2>¿Para qué usan SúperPeso nuestros clientes?</h2>
-          <p>Desde impulsar tu negocio hasta resolver un imprevisto en casa, tienes el control total desde tu celular.</p>
+          <p>Desde impulsar tu negocio hasta resolver un imprevisto en casa, tienes el control total desde tu celular.
+          </p>
         </div>
 
         <div class="usecases-grid">
           <article class="usecase-card">
-            <img src="assets/business-owner.jpg" alt="Emprendedora mexicana impulsando su negocio con SúperPeso" />
+            <img src="assets/business-owner.jpg" loading="lazy" decoding="async" alt="Emprendedora mexicana impulsando su negocio con SúperPeso" />
             <div class="usecase-body">
               <span class="usecase-tag">Negocio propio</span>
               <h3>Capital de trabajo al instante</h3>
@@ -257,7 +304,7 @@
           </article>
 
           <article class="usecase-card">
-            <img src="assets/family-home.jpg" alt="Pareja mexicana tranquila en casa usando su préstamo en línea" />
+            <img src="assets/family-home.jpg" loading="lazy" decoding="async" alt="Pareja mexicana tranquila en casa usando su préstamo en línea" />
             <div class="usecase-body">
               <span class="usecase-tag">Hogar y deudas</span>
               <h3>Liquida deudas o remodela</h3>
@@ -266,7 +313,7 @@
           </article>
 
           <article class="usecase-card">
-            <img src="assets/hero-person.jpg" alt="Cliente mexicana recibiendo depósito SPEI en su celular" />
+            <img src="assets/hero-person.jpg" loading="lazy" decoding="async" alt="Cliente mexicana recibiendo depósito SPEI en su celular" />
             <div class="usecase-body">
               <span class="usecase-tag">Emergencias</span>
               <h3>Depósito SPEI en minutos</h3>
@@ -334,27 +381,31 @@
           <div class="modality-card">
             <div class="modality-badge">Más popular</div>
             <h3>Préstamo Personal Digital</h3>
-            <p class="modality-desc">Crédito sin aval ni garantías físicas para cubrir imprevistos, pagar deudas o impulsar tu negocio.</p>
+            <p class="modality-desc">Crédito sin aval ni garantías físicas para cubrir imprevistos, pagar deudas o
+              impulsar tu negocio.</p>
             <ul class="check-list">
               <li>De $1,000 a $20,000 MXN</li>
               <li>Plazos flexibles de 3 a 12 meses</li>
               <li>Sin necesidad de historial perfecto</li>
               <li>Abonos fáciles vía transferencia o OXXO Pay</li>
             </ul>
-            <button type="button" class="btn btn-outline btn-block open-apply-modal" data-modality="personal">Solicitar Préstamo Personal</button>
+            <button type="button" class="btn btn-outline btn-block open-apply-modal" data-modality="personal">Solicitar
+              Préstamo Personal</button>
           </div>
 
           <div class="modality-card featured">
             <div class="modality-badge accent">Mayor aprobación</div>
             <h3>Préstamo con Garantía de Celular</h3>
-            <p class="modality-desc">¿Te rechazaron en bancos tradicionales? Usa tu smartphone Android como respaldo y aumenta tus posibilidades de aprobación.</p>
+            <p class="modality-desc">¿Te rechazaron en bancos tradicionales? Usa tu smartphone Android como respaldo y
+              aumenta tus posibilidades de aprobación.</p>
             <ul class="check-list">
               <li>Hasta 3x más probabilidad de aprobación</li>
               <li>Sigues usando tu teléfono con normalidad</li>
               <li>Ideal para trabajadores independientes</li>
               <li>Tasas preferenciales al pagar puntual</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-block open-apply-modal" data-modality="celular">Solicitar con Garantía de Celular</button>
+            <button type="button" class="btn btn-primary btn-block open-apply-modal" data-modality="celular">Solicitar
+              con Garantía de Celular</button>
           </div>
         </div>
       </div>
@@ -373,7 +424,14 @@
         <div class="req-cards">
           <div class="req-item">
             <div class="req-icon-svg" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><circle cx="8.5" cy="10.5" r="2.2" fill="#00b87c"/><path d="M5.8 15.8c.6-1.4 1.7-2 2.7-2s2.1.6 2.7 2" stroke="#1a56db" stroke-width="1.7" stroke-linecap="round"/><path d="M14 9.5h4.5M14 13h3.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db"
+                  stroke-width="1.8" />
+                <circle cx="8.5" cy="10.5" r="2.2" fill="#00b87c" />
+                <path d="M5.8 15.8c.6-1.4 1.7-2 2.7-2s2.1.6 2.7 2" stroke="#1a56db" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <path d="M14 9.5h4.5M14 13h3.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
             </div>
             <div>
               <h4>INE / IFE vigente</h4>
@@ -382,7 +440,13 @@
           </div>
           <div class="req-item">
             <div class="req-icon-svg" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 9.5L12 4l9 5.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9.5" width="16" height="10.5" rx="1.5" fill="#1a56db" opacity="0.14"/><path d="M7.5 13v4M12 13v4M16.5 13v4M2.5 20h19" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 9.5L12 4l9 5.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <rect x="4" y="9.5" width="16" height="10.5" rx="1.5" fill="#1a56db" opacity="0.14" />
+                <path d="M7.5 13v4M12 13v4M16.5 13v4M2.5 20h19" stroke="#00b87c" stroke-width="1.9"
+                  stroke-linecap="round" />
+              </svg>
             </div>
             <div>
               <h4>Cuenta bancaria propia</h4>
@@ -391,7 +455,14 @@
           </div>
           <div class="req-item">
             <div class="req-icon-svg" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M10 5.5h4" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.3" fill="#00b87c"/><path d="M9.5 11.5l1.8 1.8 3.4-3.6" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="2.5" width="12" height="19" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db"
+                  stroke-width="1.8" />
+                <path d="M10 5.5h4" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="12" cy="17.5" r="1.3" fill="#00b87c" />
+                <path d="M9.5 11.5l1.8 1.8 3.4-3.6" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
             </div>
             <div>
               <h4>Celular y correo activos</h4>
@@ -400,7 +471,13 @@
           </div>
           <div class="req-item">
             <div class="req-icon-svg" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="7" width="19" height="13" rx="3" fill="#00b87c" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#1a56db" stroke-width="1.8"/><path d="M2.5 12h19" stroke="#1a56db" stroke-width="1.6"/><circle cx="12" cy="12" r="1.8" fill="#00b87c"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="7" width="19" height="13" rx="3" fill="#00b87c" opacity="0.16" stroke="#1a56db"
+                  stroke-width="1.8" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#1a56db" stroke-width="1.8" />
+                <path d="M2.5 12h19" stroke="#1a56db" stroke-width="1.6" />
+                <circle cx="12" cy="12" r="1.8" fill="#00b87c" />
+              </svg>
             </div>
             <div>
               <h4>Ingresos comprobables</h4>
@@ -415,7 +492,8 @@
     <section class="section section-alt">
       <div class="container credibility-grid">
         <div class="credibility-photo">
-          <img src="assets/customer-phone.jpg" alt="Emprendedor mexicano revisando su aprobación de crédito en el celular" />
+          <img src="assets/customer-phone.jpg" loading="lazy" decoding="async"
+            alt="Emprendedor mexicano revisando su aprobación de crédito en el celular" />
           <div class="credibility-badge">
             <strong>98.4%</strong>
             <span>de clientes recomiendan SúperPeso</span>
@@ -424,12 +502,14 @@
         <div class="credibility-content">
           <span class="section-tag">Seguridad y respaldo real</span>
           <h2>Crédito transparente, pensado para la vida real en México</h2>
-          <p>Sabemos que cuando necesitas liquidez no puedes esperar semanas en una sucursal. Por eso diseñamos una plataforma 100% digital con estándares bancarios.</p>
+          <p>Sabemos que cuando necesitas liquidez no puedes esperar semanas en una sucursal. Por eso diseñamos una
+            plataforma 100% digital con estándares bancarios.</p>
           <ul class="check-list">
             <li><strong>Cero anticipos:</strong> Nunca te pediremos dinero antes de depositarte.</li>
             <li><strong>Contrato claro:</strong> Conoces tu tasa, CAT y fecha de pago antes de aceptar.</li>
             <li><strong>Soporte humano en CDMX:</strong> Atención directa por WhatsApp y teléfono.</li>
-            <li><strong>Protección de datos:</strong> Cumplimos con la Ley Federal de Protección de Datos Personales.</li>
+            <li><strong>Protección de datos:</strong> Cumplimos con la Ley Federal de Protección de Datos Personales.
+            </li>
           </ul>
           <button type="button" class="btn btn-cta open-apply-modal">Solicitar con mi CURP</button>
         </div>
@@ -447,7 +527,8 @@
         <div class="testimonials-grid">
           <article class="testimonial-card">
             <div class="stars">★★★★★</div>
-            <p>"Tuve una emergencia médica en la madrugada y en 20 minutos ya tenía los $6,000 pesos en mi cuenta BBVA por SPEI. Todo muy claro."</p>
+            <p>"Tuve una emergencia médica en la madrugada y en 20 minutos ya tenía los $6,000 pesos en mi cuenta BBVA
+              por SPEI. Todo muy claro."</p>
             <div class="author">
               <strong>Mariana López</strong>
               <span>Ciudad de México</span>
@@ -456,7 +537,8 @@
 
           <article class="testimonial-card">
             <div class="stars">★★★★★</div>
-            <p>"Como trabajo por mi cuenta vendiendo en línea, los bancos siempre me pedían mil papeles. Aquí con mi INE y estado de cuenta me aprobaron rápido."</p>
+            <p>"Como trabajo por mi cuenta vendiendo en línea, los bancos siempre me pedían mil papeles. Aquí con mi INE
+              y estado de cuenta me aprobaron rápido."</p>
             <div class="author">
               <strong>Carlos Mendoza</strong>
               <span>Guadalajara, Jal.</span>
@@ -465,7 +547,8 @@
 
           <article class="testimonial-card">
             <div class="stars">★★★★★</div>
-            <p>"Me gustó que desde el simulador sabes cuánto vas a pagar cada mes y puedes liquidar antes sin que te cobren multas."</p>
+            <p>"Me gustó que desde el simulador sabes cuánto vas a pagar cada mes y puedes liquidar antes sin que te
+              cobren multas."</p>
             <div class="author">
               <strong>Sofía Hernández</strong>
               <span>Monterrey, N.L.</span>
@@ -490,7 +573,8 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Una vez que firmas tu contrato digital, la transferencia se envía vía SPEI y normalmente se refleja en tu cuenta bancaria en menos de 15 minutos, las 24 horas del día.</p>
+              <p>Una vez que firmas tu contrato digital, la transferencia se envía vía SPEI y normalmente se refleja en
+                tu cuenta bancaria en menos de 15 minutos, las 24 horas del día.</p>
             </div>
           </div>
 
@@ -500,7 +584,8 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Sí. En SúperPeso evaluamos múltiples variables además de tu Buró de Crédito. También contamos con la modalidad de préstamo con garantía de celular para aumentar tus probabilidades de aprobación.</p>
+              <p>Sí. En SúperPeso evaluamos múltiples variables además de tu Buró de Crédito. También contamos con la
+                modalidad de préstamo con garantía de celular para aumentar tus probabilidades de aprobación.</p>
             </div>
           </div>
 
@@ -510,7 +595,8 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p><strong>No, nunca.</strong> Jamás pedimos depósitos previos, seguros por adelantado ni pagos en tiendas de conveniencia para liberar tu préstamo. Si alguien te lo solicita, es un fraude.</p>
+              <p><strong>No, nunca.</strong> Jamás pedimos depósitos previos, seguros por adelantado ni pagos en tiendas
+                de conveniencia para liberar tu préstamo. Si alguien te lo solicita, es un fraude.</p>
             </div>
           </div>
 
@@ -520,7 +606,8 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Sí, puedes realizar pagos anticipados o liquidar el total de tu deuda en cualquier momento sin penalizaciones ni cargos extra.</p>
+              <p>Sí, puedes realizar pagos anticipados o liquidar el total de tu deuda en cualquier momento sin
+                penalizaciones ni cargos extra.</p>
             </div>
           </div>
         </div>
@@ -544,9 +631,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="brand-text footer-logo">Súper<strong>Peso</strong></span>
+          <img src="assets/logo-superpeso-white.png" loading="lazy" decoding="async" alt="SúperPeso México" class="footer-logo-img" />
           <p>Plataforma de crédito digital en México. Préstamos personales rápidos, transparentes y 100% en línea.</p>
-          <p class="footer-contact">Atención a clientes: hola@superpeso.mx<br />Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX.</p>
+          <p class="footer-contact">Atención a clientes: hola@superpeso.mx<br />Av. Paseo de la Reforma 296, Juárez,
+            Cuauhtémoc, 06600 Ciudad de México, CDMX.</p>
         </div>
 
         <div class="footer-col">
@@ -565,21 +653,25 @@
 
         <div class="footer-col">
           <h4>Legal</h4>
-          <a href="#preguntas">Aviso de Privacidad</a>
-          <a href="#preguntas">Términos y Condiciones</a>
-          <a href="#preguntas">Unidad Especializada (UNE)</a>
+          <a href="aviso-de-privacidad.html">Aviso de Privacidad</a>
+          <a href="terminos-y-condiciones.html">Términos de Uso</a>
+          <a href="lfpdppp.html">Protección de Datos (LFPDPPP)</a>
         </div>
       </div>
 
       <div class="footer-legal">
         <p>
-          <strong>Información regulatoria:</strong> CAT promedio informativo: 118.4% sin IVA. Tasa de interés anual fija desde 36% hasta 95% dependiendo del perfil crediticio. Ejemplo representativo: préstamo de $5,000 MXN a 6 meses, pago mensual estimado de $1,015 MXN, total a pagar $6,090 MXN. Incumplir tus obligaciones te puede generar comisiones e intereses moratorios y afectar tu historial crediticio.
+          <strong>Información regulatoria:</strong> CAT promedio informativo: 118.4% sin IVA. Tasa de interés anual fija
+          desde 36% hasta 95% dependiendo del perfil crediticio. Ejemplo representativo: préstamo de $5,000 MXN a 6
+          meses, pago mensual estimado de $1,015 MXN, total a pagar $6,090 MXN. Incumplir tus obligaciones te puede
+          generar comisiones e intereses moratorios y afectar tu historial crediticio.
         </p>
         <p class="copyright">© 2026 SúperPeso México S.A.P.I. de C.V. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
+
 </html>
