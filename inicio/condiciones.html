@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Condiciones del Préstamo | SúperPeso México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="user-header-pill">
+        <div class="user-header-info">
+          <strong id="cond-user-name">CLIENTE VERIFICADO</strong>
+          <span id="cond-user-curp">CURP ••••</span>
+        </div>
+        <span class="user-header-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="secure-subbar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Conexión segura • sesión cifrada
+  </div>
+
+  <main class="triage-main">
+    <div class="container triage-container">
+      <section class="verify-card anim-fade-up" id="conditions-card">
+        <div class="verify-card-head" style="text-align:center;">
+          <h1>Condiciones del Préstamo</h1>
+          <p>Lee atentamente antes de continuar</p>
+        </div>
+
+        <div class="cond-alert neutral">
+          <span class="cond-alert-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <p>En caso de atraso en el pago de tus mensualidades, se aplicarán intereses moratorios conforme a contrato.</p>
+        </div>
+
+        <div class="cond-alert warn">
+          <span class="cond-alert-icon warn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <p><strong>Importante:</strong> Pagar puntual evita cargos adicionales y mantiene saludable tu historial en Buró de Crédito.</p>
+        </div>
+
+        <div class="cat-box">
+          <div class="cat-box-head">
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <strong>Costo Anual Total (CAT)</strong>
+              <span>Resumen transparente de tu contrato</span>
+            </div>
+          </div>
+
+          <div class="cat-rows">
+            <div class="cat-row"><span>Monto aprobado</span><strong id="c-monto">$5,000.00 MXN</strong></div>
+            <div class="cat-row"><span>Plazo</span><strong id="c-plazo">12x de $512.00 MXN</strong></div>
+            <div class="cat-row"><span>Tasa de interés mensual</span><strong>0.85%</strong></div>
+            <div class="cat-row"><span>IVA sobre intereses</span><strong>16.00%</strong></div>
+            <div class="cat-row"><span>CAT promedio informativo</span><strong>14.2% sin IVA</strong></div>
+            <div class="cat-row total"><span>Total estimado a pagar</span><strong id="c-total">$6,144.00 MXN</strong></div>
+          </div>
+
+          <p class="cat-footnote">Valores estimados con base en la simulación elegida. El CAT incluye intereses y comisiones aplicables conforme a la normativa vigente en México.</p>
+        </div>
+
+        <div class="spei-dest-box">
+          <span class="sp-opt-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
+          <div>
+            <strong>Tu transferencia SPEI está en camino</strong>
+            <span id="c-spei-info">Depósito directo a tu cuenta bancaria registrada.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-cta btn-block btn-lg" id="accept-conditions-btn">Leí y acepto</button>
+      </section>
+
+      <!-- Final Confirmed State -->
+      <section class="verify-card anim-fade-up" id="final-confirmed-card" hidden>
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <span class="section-tag">¡Operación completada!</span>
+          <h2>¡Préstamo confirmado con éxito!</h2>
+          <p id="final-done-msg">Tu transferencia SPEI ha sido programada y recibirás el comprobante por correo y SMS en los próximos minutos.</p>
+          <a href="../index.html" class="btn btn-primary btn-block">Volver al inicio</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+    <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <strong>SúperPeso México S.A.P.I. de C.V.</strong>
+      <div class="footer-mini-badges">
+        <span>SSL 256-bit</span>
+        <span>•</span>
+        <span>SPEI Banxico</span>
+        <span>•</span>
+        <span>LFPDPPP Protegido</span>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX. Cero anticipos ni comisiones por apertura. CAT promedio informativo: 14.2% sin IVA. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const monto = Number(params.get('monto')) || 5000;
+      const meses = Number(params.get('meses')) || 12;
+      const mensualidad = Number(params.get('mensualidad')) || 512;
+      const nombre = params.get('nombre') || 'Cliente Verificado';
+      const curp = params.get('curp') || '';
+      const banco = params.get('banco') || 'Tu banco';
+      const clabe = params.get('clabe') || '';
+
+      const formatMXN2 = (v) =>
+        new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
+      document.getElementById('cond-user-name').textContent = nombre.toUpperCase();
+      document.getElementById('cond-user-curp').textContent = curp.length >= 10 ? `${curp.slice(0, 4)}••••••${curp.slice(-4)}` : 'CURP Verificada';
+      document.getElementById('c-monto').textContent = `${formatMXN2(monto)} MXN`;
+      document.getElementById('c-plazo').textContent = `${meses}x de ${formatMXN2(mensualidad)} MXN`;
+      document.getElementById('c-total').textContent = `${formatMXN2(mensualidad * meses)} MXN`;
+
+      if (clabe.length >= 4) {
+        document.getElementById('c-spei-info').textContent = `Enviaremos ${formatMXN2(monto)} MXN vía SPEI a ${banco} (CLABE ••••${clabe.slice(-4)}).`;
+      }
+
+      document.getElementById('accept-conditions-btn').addEventListener('click', () => {
+        window.location.href = `vencimiento.html?${params.toString()}`;
+      });
+    })();
+  </script>
+</body>
+</html>

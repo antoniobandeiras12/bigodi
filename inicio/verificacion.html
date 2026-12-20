@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Verificación Facial | SúperPeso México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <!-- Celebration Overlay (shows first for ~3s) -->
+  <div class="celebration-screen" id="celebration-screen">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="celebration-inner">
+      <div class="cel-check">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <span class="cel-badge">CRÉDITO APROBADO</span>
+      <h1 id="cel-title">¡Felicidades!</h1>
+
+      <div class="cel-card">
+        <span class="cel-card-label">MONTO LIBERADO PARA TI</span>
+        <div class="cel-amount" id="cel-amount">$5,000.00 MXN</div>
+        <div class="cel-sub">en tu cuenta, al instante, vía SPEI</div>
+
+        <div class="cel-row">
+          <span>Plazo seleccionado</span>
+          <strong id="cel-plan">12x de $512.00 MXN</strong>
+        </div>
+
+        <div class="cel-spei-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          Depósito inmediato vía SPEI
+        </div>
+      </div>
+
+      <div class="cel-prog-track"><div class="cel-prog-fill" id="cel-prog-fill"></div></div>
+      <div class="cel-loading-txt">
+        <span class="mini-spin"></span>
+        Liberando siguiente paso...
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="user-header-pill">
+        <div class="user-header-info">
+          <strong id="vf-user-name">CLIENTE VERIFICADO</strong>
+          <span id="vf-user-curp">CURP ••••</span>
+        </div>
+        <span class="user-header-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="secure-subbar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Conexión segura • sesión cifrada
+  </div>
+
+  <main class="triage-main">
+    <div class="container triage-container">
+      <!-- Step A: Facial Verification Intro -->
+      <section class="verify-card anim-fade-up" id="facial-intro-card">
+        <div class="verify-card-head" style="text-align:center;">
+          <h1>Verificación facial</h1>
+          <p>Para tu seguridad, realizaremos un reconocimiento facial rápido. Mueve tu rostro siguiendo las instrucciones en pantalla — toma menos de 1 minuto.</p>
+        </div>
+
+        <div class="facial-features">
+          <div class="facial-feat-row">
+            <span class="sp-opt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            </span>
+            <div>
+              <strong>Uso limitado</strong>
+              <span>La foto se usará únicamente para validar tu identidad en el proceso de contratación.</span>
+            </div>
+          </div>
+
+          <div class="facial-feat-row">
+            <span class="sp-opt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div>
+              <strong>Protección de datos</strong>
+              <span>Tus datos e imagen no serán compartidos con terceros sin tu autorización.</span>
+            </div>
+          </div>
+
+          <div class="facial-feat-row">
+            <span class="sp-opt-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <strong>Rápido y simple</strong>
+              <span>Toma menos de 1 minuto — solo sigue los movimientos en pantalla.</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="facial-legal">
+          Al confirmar autorizas la captura y el uso de tu imagen para la validación de esta operación, conforme a la LFPDPPP de México.
+        </p>
+
+        <div class="triage-actions">
+          <a href="chat.html" class="btn btn-ghost">Cancelar</a>
+          <button type="button" class="btn btn-cta btn-lg" id="start-facial-btn">Acepto y continuar</button>
+        </div>
+      </section>
+
+      <!-- Step B: Interactive Facial Liveness Scan -->
+      <section class="verify-card anim-fade-up" id="facial-scan-card" hidden>
+        <div class="verify-card-head" style="text-align:center;">
+          <span class="section-tag">Reconocimiento biométrico</span>
+          <h2 id="scan-instruction">Centra tu rostro en el óvalo</h2>
+          <p id="scan-sub">Mantén buena iluminación y mira hacia la cámara</p>
+        </div>
+
+        <div class="face-oval-wrap" id="face-oval-wrap">
+          <video id="face-video" autoplay playsinline muted hidden></video>
+          <canvas id="face-analysis-canvas" width="160" height="120" hidden></canvas>
+          <div class="face-oval-ring" id="face-oval-ring">
+            <div class="face-guide-frame" aria-hidden="true"></div>
+            <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="face-placeholder-icon" id="face-placeholder-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <div class="scan-laser" id="scan-laser"></div>
+          </div>
+        </div>
+
+        <div class="face-cam-controls">
+          <span class="face-status-badge" id="face-status-badge">Solicitando acceso a la cámara...</span>
+          <button type="button" class="btn btn-outline" id="retry-cam-btn" hidden>Reintentar cámara</button>
+        </div>
+
+        <div class="triage-progress-track" style="margin-top:16px;">
+          <div class="triage-progress-fill" id="scan-prog-fill" style="width: 10%"></div>
+        </div>
+        <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin:10px 0 0;" id="scan-status-text">Iniciando cámara segura...</p>
+      </section>
+    </div>
+  </main>
+
+    <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <strong>SúperPeso México S.A.P.I. de C.V.</strong>
+      <div class="footer-mini-badges">
+        <span>SSL 256-bit</span>
+        <span>•</span>
+        <span>SPEI Banxico</span>
+        <span>•</span>
+        <span>LFPDPPP Protegido</span>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX. Cero anticipos ni comisiones por apertura. CAT promedio informativo: 14.2% sin IVA. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const monto = Number(params.get('monto')) || 5000;
+      const meses = Number(params.get('meses')) || 12;
+      const mensualidad = Number(params.get('mensualidad')) || 512;
+      const nombre = params.get('nombre') || 'Cliente Verificado';
+      const curp = params.get('curp') || '';
+
+      const formatMXN2 = (v) =>
+        new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
+      document.getElementById('cel-title').textContent = `¡Felicidades, ${nombre.split(' ')[0].toUpperCase()}!`;
+      document.getElementById('cel-amount').textContent = `${formatMXN2(monto)} MXN`;
+      document.getElementById('cel-plan').textContent = `${meses}x de ${formatMXN2(mensualidad)} MXN`;
+      document.getElementById('vf-user-name').textContent = nombre.toUpperCase();
+      document.getElementById('vf-user-curp').textContent = curp.length >= 10 ? `${curp.slice(0, 4)}••••••${curp.slice(-4)}` : 'CURP Verificada';
+
+      // Confetti animation
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      const colors = ['#00b87c', '#1a56db', '#f59e0b', '#ffffff', '#38bdf8'];
+      const pieces = Array.from({ length: 42 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight - window.innerHeight,
+        w: 7 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        vy: 2 + Math.random() * 2.5,
+        vx: (Math.random() - 0.5) * 1.5,
+        rot: Math.random() * 360,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+
+      let animActive = true;
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const drawConfetti = () => {
+        if (!animActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 3;
+          if (p.y > canvas.height) p.y = -10;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        requestAnimationFrame(drawConfetti);
+      };
+      drawConfetti();
+
+      // Animate celebration progress bar smoothly via JS
+      const celFill = document.getElementById('cel-prog-fill');
+      let celPct = 5;
+      const celIv = setInterval(() => {
+        celPct = Math.min(100, celPct + 4);
+        if (celFill) celFill.style.width = `${celPct}%`;
+        if (celPct >= 100) clearInterval(celIv);
+      }, 110);
+
+      // Hide celebration after 3s
+      setTimeout(() => {
+        clearInterval(celIv);
+        const cel = document.getElementById('celebration-screen');
+        cel.classList.add('fade-out');
+        setTimeout(() => {
+          animActive = false;
+          cel.hidden = true;
+        }, 450);
+      }, 3000);
+
+      // Real Camera + Face / Skin / Liveness Detection
+      const introCard = document.getElementById('facial-intro-card');
+      const scanCard = document.getElementById('facial-scan-card');
+      const ovalWrap = document.getElementById('face-oval-wrap');
+      const scanInst = document.getElementById('scan-instruction');
+      const scanProg = document.getElementById('scan-prog-fill');
+      const scanStatus = document.getElementById('scan-status-text');
+      const badgeEl = document.getElementById('face-status-badge');
+      const retryBtn = document.getElementById('retry-cam-btn');
+      const videoEl = document.getElementById('face-video');
+      const placeholderIcon = document.getElementById('face-placeholder-icon');
+      const analysisCanvas = document.getElementById('face-analysis-canvas');
+      const aCtx = analysisCanvas.getContext('2d', { willReadFrequently: true });
+
+      let activeStream = null;
+      let detectTimer = null;
+
+      const stopCamera = () => {
+        if (detectTimer) clearInterval(detectTimer);
+        if (activeStream) {
+          activeStream.getTracks().forEach((t) => t.stop());
+          activeStream = null;
+        }
+      };
+
+      const startRealCameraVerification = async () => {
+        stopCamera();
+        retryBtn.hidden = true;
+        ovalWrap.classList.remove('face-detected', 'face-missing');
+        badgeEl.className = 'face-status-badge';
+        badgeEl.textContent = 'Conectando cámara frontal...';
+        scanStatus.textContent = 'Acepta el permiso de cámara en tu navegador.';
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          badgeEl.className = 'face-status-badge warn';
+          badgeEl.textContent = 'Cámara no disponible en este navegador';
+          scanStatus.textContent = 'Abre el sitio en HTTPS o localhost para activar la cámara.';
+          retryBtn.hidden = false;
+          return;
+        }
+
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false,
+          });
+          videoEl.srcObject = activeStream;
+          await videoEl.play();
+          videoEl.hidden = false;
+          if (placeholderIcon) placeholderIcon.style.display = 'none';
+
+          const nativeDetector = 'FaceDetector' in window ? new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }) : null;
+          let prevFrame = null;
+          let verifiedTicks = 0;
+          let livenessMotionSeen = false;
+
+          const stages = [
+            { pct: 25, inst: 'Coloca tu rostro dentro del óvalo', status: 'Rostro detectado • Mantén la posición...' },
+            { pct: 60, inst: 'Gira un poco la cabeza o sonríe', status: 'Validando prueba de vida en tiempo real...' },
+            { pct: 90, inst: 'Mira al frente un segundo', status: 'Confirmando biometría facial...' },
+          ];
+
+          detectTimer = setInterval(async () => {
+            if (videoEl.readyState < 2) return;
+
+            aCtx.drawImage(videoEl, 0, 0, analysisCanvas.width, analysisCanvas.height);
+            const frame = aCtx.getImageData(40, 16, 80, 88).data;
+
+            // Analyze center region: brightness, contrast/skin-tone presence, and live motion
+            let lumaSum = 0;
+            let skinPixels = 0;
+            let diffSum = 0;
+            const totalPixels = frame.length / 4;
+            const currentLumas = new Float32Array(totalPixels);
+
+            for (let p = 0; p < frame.length; p += 4) {
+              const r = frame[p], g = frame[p + 1], b = frame[p + 2];
+              const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+              lumaSum += luma;
+              currentLumas[p / 4] = luma;
+              if (prevFrame) diffSum += Math.abs(luma - prevFrame[p / 4]);
+
+              // Broad YCbCr-inspired skin presence check (works across diverse skin tones)
+              const cb = 128 - 0.1687 * r - 0.3313 * g + 0.5 * b;
+              const cr = 128 + 0.5 * r - 0.4187 * g - 0.0813 * b;
+              if (luma > 35 && cb >= 75 && cb <= 132 && cr >= 130 && cr <= 178) {
+                skinPixels++;
+              }
+            }
+            prevFrame = currentLumas;
+
+            const avgLuma = lumaSum / totalPixels;
+            const skinRatio = skinPixels / totalPixels;
+            const avgMotion = diffSum / totalPixels;
+
+            let hasFace = avgLuma > 32 && avgLuma < 245 && skinRatio >= 0.12;
+            if (nativeDetector) {
+              try {
+                const faces = await nativeDetector.detect(videoEl);
+                hasFace = faces.length > 0 && faces[0].boundingBox.width > 55;
+              } catch (_) {
+                // Keep skin + liveness check if native detector fails
+              }
+            }
+
+            if (avgMotion > 1.1) livenessMotionSeen = true;
+
+            if (!hasFace) {
+              ovalWrap.classList.remove('face-detected');
+              ovalWrap.classList.add('face-missing');
+              badgeEl.className = 'face-status-badge warn';
+              badgeEl.textContent = 'No se detecta un rostro centrado';
+              scanStatus.textContent = 'Acerca tu rostro al óvalo en un lugar iluminado.';
+              return;
+            }
+
+            verifiedTicks++;
+            ovalWrap.classList.remove('face-missing');
+            ovalWrap.classList.add('face-detected');
+            badgeEl.className = 'face-status-badge ok';
+            badgeEl.textContent = 'Rostro detectado ✓';
+
+            const st = verifiedTicks >= 8 ? stages[2] : verifiedTicks >= 4 ? stages[1] : stages[0];
+            scanProg.style.width = `${st.pct}%`;
+            scanInst.textContent = st.inst;
+            scanStatus.textContent = st.status;
+
+            if (verifiedTicks >= 10 && livenessMotionSeen) {
+              clearInterval(detectTimer);
+              scanProg.style.width = '100%';
+              scanInst.textContent = '¡Identidad confirmada!';
+              scanStatus.textContent = 'Verificación facial exitosa ✓';
+              setTimeout(() => {
+                stopCamera();
+                window.location.href = `condiciones.html?${params.toString()}`;
+              }, 850);
+            } else if (verifiedTicks >= 10 && !livenessMotionSeen) {
+              scanInst.textContent = 'Mueve ligeramente la cabeza o parpadea';
+              scanStatus.textContent = 'Esperando movimiento para prueba de vida...';
+            }
+          }, 350);
+        } catch (err) {
+          ovalWrap.classList.add('face-missing');
+          badgeEl.className = 'face-status-badge warn';
+          badgeEl.textContent = 'Permiso de cámara requerido';
+          scanStatus.textContent = 'Autoriza el acceso a la cámara y presiona "Reintentar cámara".';
+          retryBtn.hidden = false;
+        }
+      };
+
+      document.getElementById('start-facial-btn').addEventListener('click', () => {
+        introCard.hidden = true;
+        scanCard.hidden = false;
+        startRealCameraVerification();
+      });
+
+      retryBtn.addEventListener('click', startRealCameraVerification);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Información del Préstamo | SúperPeso México</title>
+  <meta name="description" content="Completa tu perfil en 5 pasos rápidos para recibir tu oferta personalizada en SúperPeso México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <!-- Minimal Trust Header with User Badge -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="Volver a SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="user-header-pill">
+        <div class="user-header-info">
+          <strong id="header-user-name">CLIENTE VERIFICADO</strong>
+          <span id="header-user-curp">CURP ••••</span>
+        </div>
+        <span class="user-header-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="triage-main">
+    <div class="container triage-container">
+      <!-- Triage Card (Steps 1 to 5) -->
+      <section class="triage-card" id="triage-card">
+        <div class="triage-topbar">
+          <div class="triage-loan-chip" id="triage-loan-chip">$5,000 MXN • 6 meses</div>
+          <div class="triage-step-counter" id="triage-step-counter">Paso 1 de 5</div>
+        </div>
+
+        <div class="triage-progress-track">
+          <div class="triage-progress-fill" id="triage-progress-fill" style="width: 20%"></div>
+        </div>
+
+        <!-- Step 1 of 5: Finalidad del préstamo -->
+        <div class="triage-step is-active" data-tstep="1">
+          <div class="triage-head">
+            <h1>¿Para qué necesitas tu préstamo?</h1>
+            <p>Elige el motivo principal para personalizar tu oferta</p>
+          </div>
+
+          <div class="sp-option-grid" data-group="purpose">
+            <button type="button" class="sp-option-card" data-value="Pagar deudas">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#1a56db" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M2.5 10h19" stroke="#1a56db" stroke-width="1.8"/><rect x="5.5" y="13.5" width="5" height="2.2" rx="1" fill="#00b87c"/></svg></span>
+              <span class="sp-opt-label">Pagar deudas</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Emergencia médica">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#00b87c" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M12 7.5v9M7.5 12h9" stroke="#00b87c" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Emergencia médica</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Mi negocio">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 20h18" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 15.5l5-5 4 3.5L19.5 7" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 7h4v4" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="sp-opt-label">Mi negocio</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Remodelar casa">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5z" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 21.5v-6.5h5v6.5" stroke="#00b87c" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Remodelar casa</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Compras">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7z" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7" stroke="#00b87c" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Compras</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Otros motivos">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Otros motivos</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="triage-error" id="err-1" hidden>Selecciona una opción para continuar.</div>
+          <button type="button" class="btn btn-cta btn-block btn-lg" id="next-1">Continuar</button>
+
+          <div class="triage-privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Tu información se utiliza únicamente para análisis de crédito.</span>
+          </div>
+        </div>
+
+        <!-- Step 2 of 5: Ocupación -->
+        <div class="triage-step" data-tstep="2" hidden>
+          <div class="triage-head">
+            <h1>¿Cuál es tu ocupación?</h1>
+            <p>Selecciona la actividad que mejor describe tus ingresos</p>
+          </div>
+
+          <div class="sp-option-grid" data-group="occupation">
+            <button type="button" class="sp-option-card" data-value="Empleado formal (IMSS)">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="7" width="19" height="13" rx="3" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#1a56db" stroke-width="1.8"/><circle cx="12" cy="13" r="2" fill="#00b87c"/></svg></span>
+              <span class="sp-opt-label">Empleado IMSS</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Servidor público">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9.5L12 4l9 5.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="9.5" width="16" height="10.5" rx="1.5" fill="#1a56db" opacity="0.14"/><path d="M8 13v4M12 13v4M16 13v4M3 20h18" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Servidor público</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Trabajador independiente">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="sp-opt-label">Independiente</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Empresario / Negocio propio">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-4.5h14L21 9" stroke="#1a56db" stroke-width="1.8" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="11" rx="2" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M9.5 20v-5.5h5V20" stroke="#00b87c" stroke-width="2"/></svg></span>
+              <span class="sp-opt-label">Negocio propio</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Jubilado / Pensionado">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.5-7.5-10a4.5 4.5 0 0 1 7.5-3.2A4.5 4.5 0 0 1 19.5 10.5c0 5.5-7.5 10-7.5 10z" fill="#00b87c" opacity="0.2" stroke="#1a56db" stroke-width="1.8"/></svg></span>
+              <span class="sp-opt-label">Jubilado / Pensión</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Hogar / Ama de casa">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5z" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/></svg></span>
+              <span class="sp-opt-label">Hogar</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Estudiante">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4L2 9l10 5 10-5-10-5z" fill="#1a56db" opacity="0.16" stroke="#1a56db" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.5v5c3 2.5 9 2.5 12 0v-5" stroke="#00b87c" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+              <span class="sp-opt-label">Estudiante</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-card" data-value="Otro">
+              <span class="sp-opt-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><circle cx="8.5" cy="12" r="1.2" fill="#00b87c"/><circle cx="12" cy="12" r="1.2" fill="#00b87c"/><circle cx="15.5" cy="12" r="1.2" fill="#00b87c"/></svg></span>
+              <span class="sp-opt-label">Otro</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="triage-error" id="err-2" hidden>Selecciona tu ocupación para continuar.</div>
+
+          <div class="triage-actions">
+            <button type="button" class="btn btn-ghost" data-prev="1">‹ Volver</button>
+            <button type="button" class="btn btn-cta btn-lg" id="next-2">Continuar</button>
+          </div>
+
+          <div class="triage-privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Tu información se utiliza únicamente para análisis de crédito.</span>
+          </div>
+        </div>
+
+        <!-- Step 3 of 5: Ingresos y Día de Pago -->
+        <div class="triage-step" data-tstep="3" hidden>
+          <div class="triage-head">
+            <h1>Ingresos y día de cobro</h1>
+            <p>Ajustamos tus mensualidades a tu fecha de pago</p>
+          </div>
+
+          <div class="triage-field-box">
+            <div class="triage-field-head">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              <div>
+                <strong>Ingreso mensual libre</strong>
+                <span>Monto aproximado en pesos mexicanos (MXN)</span>
+              </div>
+            </div>
+            <div class="sp-dropdown" id="dropdown-income">
+              <button type="button" class="sp-dropdown-trigger" aria-expanded="false">
+                <span class="sp-dd-label is-placeholder">Selecciona tu ingreso</span>
+                <svg class="sp-dd-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="sp-dropdown-menu" hidden>
+                <button type="button" class="sp-dd-item" data-value="Hasta $6,000 MXN">Hasta $6,000 MXN</button>
+                <button type="button" class="sp-dd-item" data-value="De $6,001 a $12,000 MXN">De $6,001 a $12,000 MXN</button>
+                <button type="button" class="sp-dd-item" data-value="De $12,001 a $25,000 MXN">De $12,001 a $25,000 MXN</button>
+                <button type="button" class="sp-dd-item" data-value="Más de $25,000 MXN">Más de $25,000 MXN</button>
+              </div>
+              <input type="hidden" id="triage-income" value="" />
+            </div>
+          </div>
+
+          <div class="triage-field-box">
+            <div class="triage-field-head">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <div>
+                <strong>Día de cobro</strong>
+                <span>¿Qué día del mes sueles recibir tu pago?</span>
+              </div>
+            </div>
+            <div class="sp-dropdown" id="dropdown-payday">
+              <button type="button" class="sp-dropdown-trigger" aria-expanded="false">
+                <span class="sp-dd-label is-placeholder">Selecciona tu día de cobro</span>
+                <svg class="sp-dd-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="sp-dropdown-menu" hidden>
+                <button type="button" class="sp-dd-item" data-value="1">Día 01 de cada mes</button>
+                <button type="button" class="sp-dd-item" data-value="5">Día 05 de cada mes</button>
+                <button type="button" class="sp-dd-item" data-value="10">Día 10 de cada mes</button>
+                <button type="button" class="sp-dd-item" data-value="15">Día 15 (Quincena)</button>
+                <button type="button" class="sp-dd-item" data-value="20">Día 20 de cada mes</button>
+                <button type="button" class="sp-dd-item" data-value="25">Día 25 de cada mes</button>
+                <button type="button" class="sp-dd-item" data-value="30">Día 30 (Fin de mes)</button>
+              </div>
+              <input type="hidden" id="triage-payday" value="" />
+            </div>
+          </div>
+
+          <div class="triage-error" id="err-3" hidden>Selecciona tu ingreso y escribe un día válido (1 al 31).</div>
+
+          <div class="triage-actions">
+            <button type="button" class="btn btn-ghost" data-prev="2">‹ Volver</button>
+            <button type="button" class="btn btn-cta btn-lg" id="next-3">Continuar</button>
+          </div>
+
+          <div class="triage-privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Tu información se utiliza únicamente para análisis de crédito.</span>
+          </div>
+        </div>
+
+        <!-- Step 4 of 5: Escolaridad -->
+        <div class="triage-step" data-tstep="4" hidden>
+          <div class="triage-head">
+            <h1>Nivel de estudios</h1>
+            <p>Indica tu último grado de escolaridad</p>
+          </div>
+
+          <div class="sp-option-stack" data-group="education">
+            <button type="button" class="sp-option-row" data-value="Primaria">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span class="sp-opt-label">Primaria</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-row" data-value="Secundaria / Preparatoria">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+              <span class="sp-opt-label">Secundaria / Preparatoria</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-row" data-value="Licenciatura / Ingeniería">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+              <span class="sp-opt-label">Licenciatura / Ingeniería</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-row" data-value="Posgrado / Maestría">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+              <span class="sp-opt-label">Posgrado / Maestría</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-row" data-value="Otro">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+              <span class="sp-opt-label">Otro</span>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="triage-error" id="err-4" hidden>Selecciona tu nivel de estudios.</div>
+
+          <div class="triage-actions">
+            <button type="button" class="btn btn-ghost" data-prev="3">‹ Volver</button>
+            <button type="button" class="btn btn-cta btn-lg" id="next-4">Continuar</button>
+          </div>
+
+          <div class="triage-privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Tu información se utiliza únicamente para análisis de crédito.</span>
+          </div>
+        </div>
+
+        <!-- Step 5 of 5: Situación en Buró de Crédito -->
+        <div class="triage-step" data-tstep="5" hidden>
+          <div class="triage-head">
+            <h1>Situación en Buró de Crédito</h1>
+            <p>¿Cómo se encuentra tu historial actual?</p>
+          </div>
+
+          <div class="sp-option-stack" data-group="creditStatus">
+            <button type="button" class="sp-option-row tall" data-value="Con atrasos">
+              <span class="triage-status-dot red">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </span>
+              <div class="sp-opt-text">
+                <strong>Tengo algunas deudas o atrasos</strong>
+                <span>Historial con pendientes en Buró de Crédito</span>
+              </div>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="sp-option-row tall" data-value="Limpio">
+              <span class="triage-status-dot green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <div class="sp-opt-text">
+                <strong>Mi historial está limpio</strong>
+                <span>Sin atrasos ni reportes negativos</span>
+              </div>
+              <span class="sp-opt-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="triage-reassure-box">
+            ¡No te preocupes! Evaluamos solicitudes en cualquier situación de crédito.
+          </div>
+
+          <div class="triage-error" id="err-5" hidden>Selecciona una opción para continuar.</div>
+
+          <div class="triage-actions">
+            <button type="button" class="btn btn-ghost" data-prev="4">‹ Volver</button>
+            <button type="button" class="btn btn-cta btn-lg" id="next-5">Ver resultado</button>
+          </div>
+
+          <div class="triage-privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Tu información se utiliza únicamente para análisis de crédito.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Specialist Handoff Card (Step 6) -->
+      <section class="specialist-card" id="specialist-card" hidden>
+        <div class="specialist-banner">
+          <div class="specialist-avatar-wrap">
+            <img src="../assets/specialist-sofia.jpg" alt="Sofía Ramírez, Especialista SúperPeso" />
+            <span class="top-badge">TOP 1</span>
+          </div>
+          <h2>Sofía Ramírez <span class="verified-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span></h2>
+          <p>Especialista Top 1 SúperPeso • 2026</p>
+        </div>
+
+        <div class="specialist-body">
+          <h3>Habla con Sofía, nuestra especialista Top 1, y finaliza en menos de 2 minutos.</h3>
+          <span class="fast-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Solo 4 preguntas rápidas
+          </span>
+          <p class="specialist-sub">Proceso rápido, seguro y sin complicaciones.</p>
+
+          <ul class="specialist-checks">
+            <li>Crédito sujeto a análisis y aprobación</li>
+            <li>Autorizo consulta de mi historial crediticio</li>
+            <li>Datos 100% protegidos y confidenciales</li>
+          </ul>
+
+          <div class="specialist-offer-summary" id="specialist-offer-summary"></div>
+
+          <button type="button" class="btn btn-cta btn-block btn-lg" id="talk-specialist-btn">
+            Hablar con Sofía ahora →
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+    <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <strong>SúperPeso México S.A.P.I. de C.V.</strong>
+      <div class="footer-mini-badges">
+        <span>SSL 256-bit</span>
+        <span>•</span>
+        <span>SPEI Banxico</span>
+        <span>•</span>
+        <span>LFPDPPP Protegido</span>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX. Cero anticipos ni comisiones por apertura. CAT promedio informativo: 14.2% sin IVA. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+
+  <script src="../js/triagem.js"></script>
+</body>
+</html>

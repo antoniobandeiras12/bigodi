@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Cuenta Digital | SúperPeso México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="digital-body">
+  <!-- View 1: Create & Confirm 4-digit NIP -->
+  <div class="pin-screen" id="pin-screen">
+    <div class="pin-bg-photo" aria-hidden="true"></div>
+    <div class="pin-container">
+      <div class="pin-logo-wrap">
+        <img src="../assets/logo-superpeso-white.png" alt="SúperPeso México" class="pin-logo-white" />
+      </div>
+
+      <div class="pin-lock-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+
+      <h1 id="pin-title">Crea tu NIP</h1>
+
+      <div class="pin-tip-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Elige un NIP fácil de recordar. Lo usarás cada vez que realices un retiro SPEI o movimiento en tu cuenta.</span>
+      </div>
+
+      <span class="pin-stage-pill" id="pin-stage-pill">ETAPA 1 DE 2 • CREAR</span>
+
+      <div class="pin-dots" id="pin-dots" aria-label="NIP de 4 dígitos">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="pin-hint" id="pin-hint">Ingresa 4 números</p>
+      <p class="pin-error" id="pin-error" hidden>Los NIP no coinciden. Intenta de nuevo.</p>
+
+      <div class="pin-keypad" id="pin-keypad">
+        <button type="button" class="key-btn" data-key="1"><strong>1</strong><span>&nbsp;</span></button>
+        <button type="button" class="key-btn" data-key="2"><strong>2</strong><span>ABC</span></button>
+        <button type="button" class="key-btn" data-key="3"><strong>3</strong><span>DEF</span></button>
+        <button type="button" class="key-btn" data-key="4"><strong>4</strong><span>GHI</span></button>
+        <button type="button" class="key-btn" data-key="5"><strong>5</strong><span>JKL</span></button>
+        <button type="button" class="key-btn" data-key="6"><strong>6</strong><span>MNO</span></button>
+        <button type="button" class="key-btn" data-key="7"><strong>7</strong><span>PQRS</span></button>
+        <button type="button" class="key-btn" data-key="8"><strong>8</strong><span>TUV</span></button>
+        <button type="button" class="key-btn" data-key="9"><strong>9</strong><span>WXYZ</span></button>
+        <div class="key-spacer"></div>
+        <button type="button" class="key-btn" data-key="0"><strong>0</strong></button>
+        <button type="button" class="key-btn key-del" data-key="del" aria-label="Borrar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+      </div>
+
+      <div class="pin-foot-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Tu NIP queda protegido únicamente en tu dispositivo.
+      </div>
+    </div>
+  </div>
+
+  <!-- View 2: Digital Bank Dashboard -->
+  <div class="dash-app" id="dash-app" hidden>
+    <!-- Home Sub-view -->
+    <div id="dash-home-view">
+      <div class="dash-hero-bg">
+        <div class="dash-toast" id="dash-toast">
+          <div class="toast-icon">S$</div>
+          <div class="toast-body">
+            <strong>SúperPeso • ahora</strong>
+            <span id="toast-msg">Depósito SPEI de $5,000.00 MXN acreditado en tu cuenta</span>
+          </div>
+        </div>
+
+        <div class="dash-header-row">
+          <div class="dash-user-row" style="margin-bottom:0;">
+            <div class="dash-avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <span class="dash-hi">Hola,</span>
+              <strong id="dash-user-name">CLIENTE</strong>
+            </div>
+          </div>
+
+          <img src="../assets/logo-superpeso-white.png" alt="SúperPeso" class="dash-logo-white" />
+        </div>
+        <div class="dash-sec" style="margin-top:10px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Sesión segura • conexión cifrada
+        </div>
+      </div>
+
+      <div class="dash-content pulled-up">
+        <!-- Balance Card -->
+        <div class="dash-balance-card">
+          <div class="bal-top">
+            <span>SALDO EN CUENTA</span>
+            <button type="button" class="eye-btn" id="toggle-balance-btn" aria-label="Mostrar u ocultar saldo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="bal-amount" id="dash-balance">$5,000.00 MXN</div>
+          <span class="bal-yield-pill">↗ generando 11% anual (CETES)</span>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dash-actions-grid">
+          <button type="button" class="dash-act primary open-withdraw">
+            <span class="act-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l6 6h-4v6h-4V9H6l6-6z" fill="currentColor" opacity="0.9"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span>Retirar</span>
+          </button>
+          <button type="button" class="dash-act open-withdraw">
+            <span class="act-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1a56db" opacity="0.14"/><path d="M13 3L5 14h6l-1 7 9-11h-6l0-7z" fill="#00b87c" stroke="#1a56db" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <span>SPEI</span>
+          </button>
+          <button type="button" class="dash-act">
+            <span class="act-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#1a56db" opacity="0.2" stroke="#1a56db" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#1a56db" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#1a56db" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#00b87c" opacity="0.28" stroke="#00b87c" stroke-width="1.8"/></svg>
+            </span>
+            <span>CoDi / OXXO</span>
+          </button>
+          <button type="button" class="dash-act">
+            <span class="act-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="3" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><circle cx="12" cy="13" r="3" fill="#00b87c" stroke="#00b87c" stroke-width="1.5"/><path d="M7 6V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" stroke="#1a56db" stroke-width="1.8"/></svg>
+            </span>
+            <span>Apartados</span>
+          </button>
+        </div>
+
+        <!-- Yield Banner -->
+        <div class="dash-promo-banner">
+          <div>
+            <span class="promo-tag">NOVEDAD</span>
+            <strong>Rendimiento automático</strong>
+            <p>Tu saldo genera rendimientos diarios sin plazos forzosos.</p>
+          </div>
+          <span class="promo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+        </div>
+
+        <!-- Active Loan Card -->
+        <div class="dash-loan-card">
+          <div class="loan-card-top">
+            <div>
+              <span class="loan-status-label">• PRÉSTAMO ACTIVO</span>
+              <span class="loan-sub">Monto disponible:</span>
+              <strong class="loan-val" id="dash-loan-amount">$5,000.00 MXN</strong>
+            </div>
+            <button type="button" class="btn btn-cta open-withdraw" style="padding:10px 16px;font-size:0.86rem;">Retirar →</button>
+          </div>
+          <div class="loan-next-row">
+            <span>Próximo vencimiento</span>
+            <strong id="dash-next-due">Día 15 • $512.00 MXN</strong>
+          </div>
+        </div>
+
+        <!-- Menu Cards -->
+        <div class="dash-menu-list">
+          <div class="dash-menu-item">
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" fill="#1a56db" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M2 10h20" stroke="#1a56db" stroke-width="1.8"/><rect x="5" y="13" width="5" height="2.5" rx="1" fill="#00b87c"/></svg>
+            </span>
+            <div class="menu-txt"><strong>Tarjetas</strong><span>Tarjeta sin anualidad con límite preaprobado</span></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="dash-menu-item">
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.18" stroke="#00b87c" stroke-width="1.8"/><path d="M12 7v10M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div class="menu-txt"><strong>Préstamos</strong><span>Administra o solicita nuevos montos</span></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="dash-menu-item">
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 20h18" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/><path d="M5 15l5-5 4 4 6-7" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="menu-txt"><strong>Inversiones</strong><span>Haz que tu dinero rinda 11% anual en CETES</span></div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+
+        <!-- Recent Movements -->
+        <div class="movements-wrap">
+          <div class="movements-head">
+            <strong>Últimos movimientos</strong>
+            <span>Ver todo</span>
+          </div>
+          <div class="movements-card">
+            <div class="mov-row">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.18"/><path d="M12 16V8m0 0l-3.5 3.5M12 8l3.5 3.5" stroke="#00b87c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="mov-info"><strong>Depósito en cuenta</strong><span>Préstamo aprobado</span></div>
+              <div class="mov-amt pos"><strong id="mov-credit-amt">+ $5,000.00</strong><span>Hoy</span></div>
+            </div>
+            <div class="mov-row">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1a56db" opacity="0.15"/><path d="M12 7.5v4.8l3.2 2" stroke="#1a56db" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+              <div class="mov-info"><strong>Retiro pendiente</strong><span>Esperando retiro vía SPEI</span></div>
+              <div class="mov-amt pend"><strong id="mov-pend-amt">$5,000.00</strong><span>Disponible</span></div>
+            </div>
+            <div class="mov-row">
+              <span class="sp-opt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" fill="#00b87c" opacity="0.16" stroke="#1a56db" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#00b87c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="mov-info"><strong>Apertura de cuenta</strong><span>Cuenta digital activada</span></div>
+              <div class="mov-amt"><strong>--</strong><span>Hoy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Withdraw Sub-view: Step A (Select Bank & Destination) -->
+    <div id="dash-withdraw-view" hidden>
+      <div class="withdraw-topbar">
+        <button type="button" class="w-back-btn" id="w-back-home" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <strong>Retiro SPEI</strong>
+        <img src="../assets/logo-superpeso-white.png" alt="SúperPeso" style="height:24px;width:auto;" />
+      </div>
+
+      <div class="dash-content" style="padding-top:14px;">
+        <div class="w-amount-box">
+          <span>Estás retirando</span>
+          <strong id="w-amount-display">$5,000.00 MXN</strong>
+          <small>• Monto total del préstamo aprobado</small>
+        </div>
+
+        <div class="w-spei-box">
+          <span class="sp-opt-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#00b87c" opacity="0.18"/><path d="M13 3L5 14h6l-1 7 9-11h-6l0-7z" fill="#00b87c" stroke="#1a56db" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <strong>Transferencia vía SPEI</strong>
+            <span>Participante del sistema SPEI — Banco de México</span>
+          </div>
+        </div>
+
+        <div class="w-card">
+          <strong class="w-card-title">¿Cómo deseas recibir tu SPEI?</strong>
+          <div class="spei-method-grid" id="spei-method-grid">
+            <button type="button" class="spei-method-btn selected" data-method="CLABE" data-max="18" data-label="Número de CLABE (18 dígitos)" data-ph="012180001234567890">
+              <span class="sp-opt-icon" style="width:34px;height:34px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 10h18M5 6l7-3 7 3" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="1.5" fill="#1a56db" opacity="0.15"/><path d="M8 14v3M12 14v3M16 14v3M3 20h18" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <strong>CLABE</strong>
+              <span>18 dígitos</span>
+            </button>
+            <button type="button" class="spei-method-btn" data-method="Tarjeta" data-max="16" data-label="Número de tarjeta de débito (16 dígitos)" data-ph="4152 3100 0000 0000">
+              <span class="sp-opt-icon" style="width:34px;height:34px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><path d="M2 10h20" stroke="#1a56db" stroke-width="1.8"/><rect x="5" y="13" width="5" height="2" rx="1" fill="#00b87c"/></svg></span>
+              <strong>Tarjeta</strong>
+              <span>16 dígitos</span>
+            </button>
+            <button type="button" class="spei-method-btn" data-method="Celular" data-max="10" data-label="Número celular (10 dígitos)" data-ph="55 1234 5678">
+              <span class="sp-opt-icon" style="width:34px;height:34px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="#00b87c" opacity="0.15" stroke="#1a56db" stroke-width="1.8"/><circle cx="12" cy="18" r="1.2" fill="#00b87c"/></svg></span>
+              <strong>Celular</strong>
+              <span>10 dígitos</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="w-card">
+          <strong class="w-card-title">Elige tu banco en México</strong>
+          <div class="bank-selector-grid" id="bank-selector-grid">
+            <button type="button" class="bank-card-btn" data-bank="BBVA"><img src="../assets/banks/bbva.webp" alt="BBVA" class="bank-logo-img" /><span>BBVA</span></button>
+            <button type="button" class="bank-card-btn" data-bank="Santander"><img src="../assets/banks/santander.webp" alt="Santander" class="bank-logo-img" /><span>Santander</span></button>
+            <button type="button" class="bank-card-btn" data-bank="Banorte"><img src="../assets/banks/banorte.webp" alt="Banorte" class="bank-logo-img" /><span>Banorte</span></button>
+            <button type="button" class="bank-card-btn" data-bank="Nu México"><img src="../assets/banks/nubank.webp" alt="Nu México" class="bank-logo-img" /><span>Nu México</span></button>
+            <button type="button" class="bank-card-btn" data-bank="Mercado Pago"><img src="../assets/banks/mercadopago.webp" alt="Mercado Pago" class="bank-logo-img" /><span>Mercado Pago</span></button>
+            <button type="button" class="bank-card-btn" data-bank="Banco Azteca"><img src="../assets/banks/azteca.webp" alt="Banco Azteca" class="bank-logo-img" /><span>Azteca</span></button>
+            <button type="button" class="bank-card-btn bank-other-btn" data-bank="__OTHER__">
+              <span class="sp-opt-icon" style="width:34px;height:34px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="#00b87c" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span>Otro banco (Citibanamex, HSBC, BanCoppel, Spin...)</span>
+            </button>
+          </div>
+          <div class="form-group" id="other-bank-group" hidden>
+            <label>Selecciona tu banco en México y su medio de recepción SPEI</label>
+            <div class="sp-dropdown is-open" id="other-bank-dropdown">
+              <button type="button" class="sp-dropdown-trigger" aria-expanded="true">
+                <span class="sp-dd-label is-placeholder" id="other-bank-dd-label">Elige tu banco o fintech...</span>
+                <svg class="sp-dd-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="sp-dropdown-menu bank-dd-scroll" id="other-bank-menu">
+                <button type="button" class="sp-dd-item" data-bank="Citibanamex"><span>Citibanamex (Banamex)</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="HSBC México"><span>HSBC México</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Scotiabank"><span>Scotiabank México</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="BanCoppel"><span>BanCoppel</span><small class="bank-methods-tag">CLABE • Tarjeta • Celular</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Banco Inbursa"><span>Banco Inbursa</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Spin by OXXO"><span>Spin by OXXO</span><small class="bank-methods-tag">CLABE • Tarjeta • Celular</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Hey Banco / Banregio"><span>Hey Banco / Banregio</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Klar"><span>Klar</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Stori"><span>Stori</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Ualá México"><span>Ualá México</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Albo"><span>Albo</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Fondeadora"><span>Fondeadora</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Banco del Bienestar"><span>Banco del Bienestar</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="BanBajío"><span>BanBajío</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Afirme"><span>Banca Afirme</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Banca Mifel"><span>Banca Mifel</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Bansi"><span>Bansi</span><small class="bank-methods-tag">CLABE</small></button>
+                <button type="button" class="sp-dd-item" data-bank="Actinver"><span>Banco Actinver</span><small class="bank-methods-tag">CLABE</small></button>
+                <button type="button" class="sp-dd-item" data-bank="__MANUAL__"><span>Otro banco (escribir manualmente)</span><small class="bank-methods-tag">SPEI</small></button>
+              </div>
+            </div>
+            <input type="text" id="w-bank-name" placeholder="Escribe el nombre de tu banco" hidden style="margin-top:8px;" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="w-account-num" id="w-account-label">Número de CLABE (18 dígitos)</label>
+            <input type="tel" id="w-account-num" maxlength="18" placeholder="012180001234567890" />
+            <span class="clabe-status-pill" id="clabe-status-pill">0 / 18 dígitos</span>
+          </div>
+          <div id="w-err" class="form-error" hidden style="margin-top:10px;margin-bottom:0;"></div>
+        </div>
+
+        <button type="button" class="btn btn-cta btn-block btn-lg" id="w-go-confirm-btn">
+          Retirar <span id="w-btn-amt">$5,000.00 MXN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Withdraw Sub-view: Step B (Confirm Transfer Details) -->
+    <div id="dash-confirm-view" hidden>
+      <div class="withdraw-topbar">
+        <button type="button" class="w-back-btn" id="w-back-form" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <strong>Confirmar Retiro</strong>
+        <img src="../assets/logo-superpeso-white.png" alt="SúperPeso" style="height:24px;width:auto;" />
+      </div>
+
+      <div class="dash-content" style="padding-top:14px;">
+        <div class="verify-card" style="padding:20px;">
+          <h2 style="text-align:center;font-size:1.25rem;color:var(--navy);margin-bottom:16px;">Confirmar Transferencia</h2>
+
+          <div class="confirm-summary-rows">
+            <div class="cs-row"><span>MONTO</span><strong id="wc-amount" style="font-size:1.35rem;color:var(--primary);">$5,000.00 MXN</strong></div>
+            <div class="cs-row"><span>DE</span><strong>SúperPeso México S.A.P.I. de C.V.</strong></div>
+            <div class="cs-row"><span>PARA</span><strong id="wc-dest">CLABE: •••• • Banco</strong></div>
+            <div class="cs-row"><span>CUÁNDO</span><strong id="wc-when">Hoy</strong></div>
+            <div class="cs-row"><span>TIPO</span><strong>SPEI Inmediato</strong></div>
+          </div>
+
+          <div class="cond-alert warn" style="margin-top:14px;">
+            <p>Verifica todos los datos antes de confirmar. Las transferencias SPEI se procesan al instante y no pueden cancelarse.</p>
+          </div>
+
+          <button type="button" class="btn btn-cta btn-block btn-lg" id="wc-confirm-btn">Confirmar Transferencia</button>
+          <button type="button" class="btn btn-ghost btn-block" id="wc-edit-btn" style="margin-top:8px;">Editar Datos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Withdraw Sub-view: Step C (Live Processing Transfer) -->
+    <div id="dash-loading-view" hidden>
+      <div class="withdraw-topbar">
+        <span style="width:34px;"></span>
+        <strong>Retiro SPEI</strong>
+        <img src="../assets/logo-superpeso-white.png" alt="SúperPeso" style="height:24px;width:auto;" />
+      </div>
+      <div class="transfer-loader-card">
+        <div class="transfer-ring-wrap">
+          <div class="transfer-ring"></div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Procesando transferencia SPEI...</h3>
+        <p id="transfer-live-msg">Validando autorización con tu NIP...</p>
+        <div class="triage-progress-track">
+          <div class="triage-progress-fill" id="transfer-prog-bar" style="width: 12%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mis Datos Sub-view -->
+    <div id="dash-profile-view" hidden>
+      <div class="withdraw-topbar">
+        <button type="button" class="w-back-btn" id="p-back-home" aria-label="Volver">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <strong>Mis Datos</strong>
+        <img src="../assets/logo-superpeso-white.png" alt="SúperPeso" style="height:24px;width:auto;" />
+      </div>
+      <div class="dash-content" style="padding-top:14px;">
+        <div class="verify-card" style="padding:20px;">
+          <div class="confirm-summary-rows">
+            <div class="cs-row"><span>TITULAR</span><strong id="p-name">Cliente</strong></div>
+            <div class="cs-row"><span>CURP</span><strong id="p-curp">Verificada</strong></div>
+            <div class="cs-row"><span>DÍA DE PAGO</span><strong id="p-day">Día 15</strong></div>
+            <div class="cs-row"><span>CUENTA SPEI</span><strong id="p-bank">Por definir</strong></div>
+          </div>
+          <button type="button" class="btn btn-cta btn-block open-withdraw" style="margin-top:16px;">Ir a Retirar SPEI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="dash-tabbar" aria-label="Menú inferior">
+      <button type="button" class="tab-item active" id="tab-home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="tab-item open-withdraw" id="tab-withdraw">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Retirar</span>
+      </button>
+      <button type="button" class="tab-item" id="tab-profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Mis Datos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Authorize Withdrawal NIP Bottom Sheet -->
+  <div class="nip-sheet-backdrop" id="nip-sheet" hidden>
+    <div class="nip-sheet">
+      <div class="sheet-handle"></div>
+      <div class="pin-lock-badge" style="margin-bottom:10px;" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h3>Confirma tu NIP</h3>
+      <p>Ingresa tu NIP de 4 dígitos para autorizar el retiro.</p>
+      <div class="sheet-dots" id="sheet-dots"><span></span><span></span><span></span><span></span></div>
+      <p class="sheet-err" id="sheet-err" hidden>NIP incorrecto. Intenta de nuevo.</p>
+      <div class="sheet-keypad" id="sheet-keypad">
+        <button type="button" class="s-key" data-skey="1">1</button>
+        <button type="button" class="s-key" data-skey="2">2</button>
+        <button type="button" class="s-key" data-skey="3">3</button>
+        <button type="button" class="s-key" data-skey="4">4</button>
+        <button type="button" class="s-key" data-skey="5">5</button>
+        <button type="button" class="s-key" data-skey="6">6</button>
+        <button type="button" class="s-key" data-skey="7">7</button>
+        <button type="button" class="s-key" data-skey="8">8</button>
+        <button type="button" class="s-key" data-skey="9">9</button>
+        <div></div>
+        <button type="button" class="s-key" data-skey="0">0</button>
+        <button type="button" class="s-key s-del" data-skey="del">⌫</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block" id="cancel-sheet-btn">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const monto = Number(params.get('monto')) || 5000;
+      const mensualidad = Number(params.get('mensualidad')) || 512;
+      const nombre = params.get('nombre') || 'Cliente';
+      const curp = params.get('curp') || 'Verificada';
+      const dia = params.get('dia') || '15';
+      const bancoParam = params.get('banco') || '';
+      const clabeParam = params.get('clabe') || '';
+
+      const formatMXN2 = (v) =>
+        new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
+      const flashKey = (btn) => {
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 140);
+      };
+
+      // PIN Logic
+      let stage = 1;
+      let firstPin = '';
+      let currentPin = '';
+
+      const dots = document.querySelectorAll('#pin-dots span');
+      const titleEl = document.getElementById('pin-title');
+      const pillEl = document.getElementById('pin-stage-pill');
+      const hintEl = document.getElementById('pin-hint');
+      const errEl = document.getElementById('pin-error');
+
+      const renderDots = () => dots.forEach((d, idx) => d.classList.toggle('filled', idx < currentPin.length));
+
+      let hasAnimatedBalance = false;
+
+      const animateSlotBalance = (targetEl, finalValue) => {
+        targetEl.classList.add('rolling');
+        const duration = 1500;
+        const startTime = performance.now();
+
+        const tick = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          // Ease-out cubic deceleration like a slot machine / odometer
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = finalValue * eased;
+          targetEl.textContent = `${formatMXN2(current)} MXN`;
+
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            targetEl.textContent = `${formatMXN2(finalValue)} MXN`;
+            targetEl.classList.remove('rolling');
+            targetEl.classList.add('landed');
+          }
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const openDashboard = () => {
+        document.getElementById('pin-screen').hidden = true;
+        document.getElementById('dash-app').hidden = false;
+        document.getElementById('dash-user-name').textContent = nombre.split(' ')[0].toUpperCase();
+        const balEl = document.getElementById('dash-balance');
+        if (!hasAnimatedBalance) {
+          hasAnimatedBalance = true;
+          animateSlotBalance(balEl, monto);
+          const toast = document.getElementById('dash-toast');
+          if (toast) {
+            setTimeout(() => {
+              toast.classList.add('hide');
+              setTimeout(() => { toast.hidden = true; }, 400);
+            }, 4500);
+          }
+        } else {
+          balEl.textContent = `${formatMXN2(monto)} MXN`;
+        }
+        document.getElementById('dash-loan-amount').textContent = `${formatMXN2(monto)} MXN`;
+        document.getElementById('dash-next-due').textContent = `Día ${dia} • ${formatMXN2(mensualidad)} MXN`;
+        document.getElementById('toast-msg').textContent = `Depósito SPEI de ${formatMXN2(monto)} MXN acreditado en tu cuenta`;
+        document.getElementById('mov-credit-amt').textContent = `+ ${formatMXN2(monto)}`;
+        document.getElementById('mov-pend-amt').textContent = formatMXN2(monto);
+        document.getElementById('w-amount-display').textContent = `${formatMXN2(monto)} MXN`;
+        document.getElementById('w-btn-amt').textContent = `${formatMXN2(monto)} MXN`;
+        document.getElementById('p-name').textContent = nombre;
+        document.getElementById('p-curp').textContent = curp;
+        document.getElementById('p-day').textContent = `Día ${dia} de cada mes`;
+        document.getElementById('p-bank').textContent = bancoParam ? `${bancoParam} ••••${clabeParam.slice(-4)}` : 'Por definir en Retirar';
+        if (clabeParam) {
+          document.getElementById('w-account-num').value = clabeParam;
+          if (typeof updateAccountCounter === 'function') updateAccountCounter();
+        }
+        if (bancoParam) {
+          document.getElementById('w-bank-name').value = bancoParam;
+          const matchingCard = Array.from(document.querySelectorAll('#bank-selector-grid .bank-card-btn'))
+            .find((b) => b.dataset.bank.toLowerCase() === bancoParam.toLowerCase());
+          if (matchingCard) {
+            matchingCard.classList.add('selected');
+          } else {
+            document.querySelector('#bank-selector-grid .bank-other-btn')?.classList.add('selected');
+            document.getElementById('other-bank-group').hidden = false;
+          }
+        }
+      };
+
+      document.getElementById('pin-keypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-key]');
+        if (!btn) return;
+        flashKey(btn);
+        const key = btn.dataset.key;
+        errEl.hidden = true;
+
+        if (key === 'del') {
+          currentPin = currentPin.slice(0, -1);
+          renderDots();
+          return;
+        }
+        if (currentPin.length >= 4) return;
+        currentPin += key;
+        renderDots();
+
+        if (currentPin.length === 4) {
+          setTimeout(() => {
+            if (stage === 1) {
+              firstPin = currentPin;
+              currentPin = '';
+              stage = 2;
+              titleEl.textContent = 'Confirma tu NIP';
+              pillEl.textContent = 'ETAPA 2 DE 2 • CONFIRMAR';
+              hintEl.textContent = 'Repite tu NIP';
+              renderDots();
+            } else if (currentPin === firstPin) {
+              openDashboard();
+            } else {
+              errEl.hidden = false;
+              currentPin = '';
+              renderDots();
+            }
+          }, 180);
+        }
+      });
+
+      // Dashboard Views Navigation
+      const homeView = document.getElementById('dash-home-view');
+      const withdrawView = document.getElementById('dash-withdraw-view');
+      const confirmView = document.getElementById('dash-confirm-view');
+      const loadingView = document.getElementById('dash-loading-view');
+      const profileView = document.getElementById('dash-profile-view');
+      const tabHome = document.getElementById('tab-home');
+      const tabWithdraw = document.getElementById('tab-withdraw');
+      const tabProfile = document.getElementById('tab-profile');
+
+      const showDashView = (view) => {
+        homeView.hidden = view !== 'home';
+        withdrawView.hidden = view !== 'withdraw';
+        confirmView.hidden = view !== 'confirm';
+        loadingView.hidden = view !== 'loading';
+        profileView.hidden = view !== 'profile';
+        tabHome.classList.toggle('active', view === 'home');
+        tabWithdraw.classList.toggle('active', view === 'withdraw' || view === 'confirm' || view === 'loading');
+        tabProfile.classList.toggle('active', view === 'profile');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      let hiddenBalance = false;
+      document.getElementById('toggle-balance-btn').addEventListener('click', () => {
+        hiddenBalance = !hiddenBalance;
+        document.getElementById('dash-balance').textContent = hiddenBalance ? '•••••• MXN' : `${formatMXN2(monto)} MXN`;
+      });
+
+      document.querySelectorAll('.open-withdraw').forEach((b) => b.addEventListener('click', () => showDashView('withdraw')));
+      tabHome.addEventListener('click', () => showDashView('home'));
+      tabProfile.addEventListener('click', () => showDashView('profile'));
+      document.getElementById('p-back-home').addEventListener('click', () => showDashView('home'));
+      document.getElementById('w-back-home').addEventListener('click', () => showDashView('home'));
+      document.getElementById('w-back-form').addEventListener('click', () => showDashView('withdraw'));
+      document.getElementById('wc-edit-btn').addEventListener('click', () => showDashView('withdraw'));
+
+      // Bank selector cards + SPEI method selector
+      const bankInput = document.getElementById('w-bank-name');
+      const accountInput = document.getElementById('w-account-num');
+      const statusPill = document.getElementById('clabe-status-pill');
+      let requiredDigits = 18;
+
+      const updateAccountCounter = () => {
+        const digits = accountInput.value.replace(/\D/g, '');
+        accountInput.value = digits.slice(0, requiredDigits);
+        const len = accountInput.value.length;
+        statusPill.textContent = len === requiredDigits ? `${len} / ${requiredDigits} dígitos ✓ Listo` : `${len} / ${requiredDigits} dígitos`;
+        statusPill.classList.toggle('valid', len === requiredDigits);
+      };
+
+      accountInput.addEventListener('input', updateAccountCounter);
+
+      const otherBankGroup = document.getElementById('other-bank-group');
+      const otherBankDd = document.getElementById('other-bank-dropdown');
+      const otherBankTrigger = otherBankDd.querySelector('.sp-dropdown-trigger');
+      const otherBankMenu = document.getElementById('other-bank-menu');
+      const otherBankLabel = document.getElementById('other-bank-dd-label');
+
+      otherBankTrigger.addEventListener('click', () => {
+        const willOpen = otherBankMenu.hidden;
+        otherBankMenu.hidden = !willOpen;
+        otherBankTrigger.setAttribute('aria-expanded', String(willOpen));
+        otherBankDd.classList.toggle('is-open', willOpen);
+      });
+
+      otherBankMenu.querySelectorAll('.sp-dd-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          otherBankMenu.querySelectorAll('.sp-dd-item').forEach((i) => i.classList.remove('selected'));
+          item.classList.add('selected');
+          otherBankLabel.textContent = item.querySelector('span').textContent;
+          otherBankLabel.classList.remove('is-placeholder');
+          otherBankMenu.hidden = true;
+          otherBankDd.classList.remove('is-open');
+          otherBankTrigger.setAttribute('aria-expanded', 'false');
+
+          if (item.dataset.bank === '__MANUAL__') {
+            bankInput.hidden = false;
+            bankInput.value = '';
+            bankInput.focus();
+          } else {
+            bankInput.hidden = true;
+            bankInput.value = item.dataset.bank;
+          }
+        });
+      });
+
+      document.querySelectorAll('#bank-selector-grid .bank-card-btn').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', () => {
+          document.querySelectorAll('#bank-selector-grid .bank-card-btn').forEach((c) => c.classList.remove('selected'));
+          cardBtn.classList.add('selected');
+          if (cardBtn.dataset.bank === '__OTHER__') {
+            otherBankGroup.hidden = false;
+            otherBankMenu.hidden = false;
+            otherBankDd.classList.add('is-open');
+            bankInput.hidden = true;
+            bankInput.value = '';
+          } else {
+            otherBankGroup.hidden = true;
+            bankInput.value = cardBtn.dataset.bank;
+          }
+        });
+      });
+
+      document.querySelectorAll('#spei-method-grid .spei-method-btn').forEach((mBtn) => {
+        mBtn.addEventListener('click', () => {
+          document.querySelectorAll('#spei-method-grid .spei-method-btn').forEach((b) => b.classList.remove('selected'));
+          mBtn.classList.add('selected');
+          requiredDigits = Number(mBtn.dataset.max) || 18;
+          document.getElementById('w-account-label').textContent = mBtn.dataset.label;
+          accountInput.maxLength = requiredDigits;
+          accountInput.placeholder = mBtn.dataset.ph;
+          updateAccountCounter();
+        });
+      });
+
+      document.getElementById('w-go-confirm-btn').addEventListener('click', () => {
+        const num = accountInput.value.replace(/\D/g, '');
+        const bank = bankInput.value.trim();
+        const err = document.getElementById('w-err');
+
+        if (num.length < requiredDigits || bank.length < 2) {
+          err.textContent = `Ingresa los ${requiredDigits} dígitos de tu cuenta y selecciona tu banco.`;
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        document.getElementById('wc-amount').textContent = `${formatMXN2(monto)} MXN`;
+        document.getElementById('wc-dest').textContent = `${num} • ${bank}`;
+        document.getElementById('wc-when').textContent = new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+        showDashView('confirm');
+      });
+
+      // NIP Bottom Sheet Authorization + Live Animated Transfer
+      const nipSheet = document.getElementById('nip-sheet');
+      const sheetDots = document.querySelectorAll('#sheet-dots span');
+      const sheetErr = document.getElementById('sheet-err');
+      let sheetPin = '';
+
+      const renderSheetDots = () => sheetDots.forEach((d, idx) => d.classList.toggle('filled', idx < sheetPin.length));
+
+      document.getElementById('wc-confirm-btn').addEventListener('click', () => {
+        sheetPin = '';
+        renderSheetDots();
+        sheetErr.hidden = true;
+        nipSheet.hidden = false;
+      });
+
+      document.getElementById('cancel-sheet-btn').addEventListener('click', () => {
+        nipSheet.hidden = true;
+      });
+
+      const runLiveTransfer = () => {
+        const bar = document.getElementById('transfer-prog-bar');
+        const msg = document.getElementById('transfer-live-msg');
+        let pct = 12;
+        const iv = setInterval(() => {
+          pct = Math.min(100, pct + 4);
+          bar.style.width = `${pct}%`;
+          if (pct >= 35 && pct < 70) msg.textContent = 'Conectando con sistema SPEI Banxico...';
+          if (pct >= 70 && pct < 95) msg.textContent = 'Validando requisitos de liberación...';
+          if (pct >= 100) {
+            clearInterval(iv);
+            params.set('banco', bankInput.value.trim());
+            params.set('clabe', document.getElementById('w-account-num').value.replace(/\D/g, ''));
+            setTimeout(() => {
+              window.location.href = `seguro.html?${params.toString()}`;
+            }, 350);
+          }
+        }, 100);
+      };
+
+      document.getElementById('sheet-keypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-skey]');
+        if (!btn) return;
+        flashKey(btn);
+        const k = btn.dataset.skey;
+        sheetErr.hidden = true;
+
+        if (k === 'del') {
+          sheetPin = sheetPin.slice(0, -1);
+          renderSheetDots();
+          return;
+        }
+        if (sheetPin.length >= 4) return;
+        sheetPin += k;
+        renderSheetDots();
+
+        if (sheetPin.length === 4) {
+          setTimeout(() => {
+            if (sheetPin === firstPin) {
+              nipSheet.hidden = true;
+              showDashView('loading');
+              runLiveTransfer();
+            } else {
+              sheetErr.hidden = false;
+              sheetPin = '';
+              renderSheetDots();
+            }
+          }, 180);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

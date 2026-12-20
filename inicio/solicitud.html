@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Verifica tu CURP | SúperPeso México</title>
+  <meta name="description" content="Ingresa tu CURP para validar tu identidad y recibir tu oferta de préstamo personal en minutos vía SPEI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <!-- Security Top Bar -->
+  <div class="top-banner">
+    <div class="container top-banner-inner">
+      <span class="badge-pill">Sitio Verificado</span>
+      <p>Tus datos están protegidos con cifrado SSL de 256 bits. Consulta 100% gratuita.</p>
+    </div>
+  </div>
+
+  <!-- Minimal Trust Header -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="Volver a SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="secure-header-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Solicitud Segura
+      </div>
+    </div>
+  </header>
+
+  <main class="verify-main">
+    <div class="container verify-container">
+      <!-- Selected Loan Summary Strip -->
+      <div class="selected-loan-strip">
+        <div>
+          <span class="strip-label">Tu simulación seleccionada</span>
+          <strong id="selected-loan-text">$5,000 MXN en 6 meses</strong>
+        </div>
+        <div class="strip-right">
+          <span class="strip-label">Pago mensual aprox.</span>
+          <strong id="selected-monthly-text">$1,015 MXN</strong>
+        </div>
+        <a href="../index.html#simulador" class="strip-edit">Cambiar</a>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="verify-stepper" aria-label="Progreso de solicitud">
+        <div class="v-step active" data-vstep="1">
+          <span class="v-dot">1</span>
+          <span>Tu CURP</span>
+        </div>
+        <div class="v-line"></div>
+        <div class="v-step" data-vstep="2">
+          <span class="v-dot">2</span>
+          <span>Identidad</span>
+        </div>
+        <div class="v-line"></div>
+        <div class="v-step" data-vstep="3">
+          <span class="v-dot">3</span>
+          <span>CLABE SPEI</span>
+        </div>
+        <div class="v-line"></div>
+        <div class="v-step" data-vstep="4">
+          <span class="v-dot">4</span>
+          <span>Oferta</span>
+        </div>
+      </div>
+
+      <!-- Main Verification Card -->
+      <section class="verify-card">
+        <!-- Step 1: CURP Entry -->
+        <form id="curp-form" class="verify-step" data-step="1" novalidate>
+          <div class="verify-card-head">
+            <span class="section-tag">Paso 1 de 4 • Consulta RENAPO</span>
+            <h1>Ingresa tu CURP para continuar</h1>
+            <p>Consultamos tu registro oficial para proteger tu cuenta y acelerar tu pre-aprobación.</p>
+          </div>
+
+          <div class="form-group">
+            <div class="label-between">
+              <label for="curp-input">CURP (18 caracteres)</label>
+              <span class="char-counter" id="curp-counter">0 / 18</span>
+            </div>
+            <input
+              type="text"
+              id="curp-input"
+              name="curp"
+              class="curp-input"
+              placeholder="Ej. PEGJ900101HDFRRL09"
+              maxlength="18"
+              autocomplete="off"
+              required
+            />
+            <div class="input-help-row">
+              <span>Formato: 4 letras, 6 números, H/M, 5 letras, 2 caracteres</span>
+              <a href="https://www.gob.mx/curp/" target="_blank" rel="noopener noreferrer">¿No conoces tu CURP? Consúltala aquí ↗</a>
+            </div>
+          </div>
+
+          <div class="curp-info-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p><strong>No afecta tu Buró de Crédito.</strong> Esta consulta valida únicamente tu identidad ante el registro nacional.</p>
+          </div>
+
+          <div id="curp-error" class="form-error" hidden></div>
+
+          <button type="submit" id="curp-submit-btn" class="btn btn-cta btn-block btn-lg">
+            Validar CURP y continuar
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <!-- Step 2: Identity Confirmation (Name + Birthdate from CURP API) -->
+        <form id="confirm-form" class="verify-step" data-step="2" hidden novalidate>
+          <div class="verify-card-head">
+            <span class="section-tag">Paso 2 de 4 • Confirmación de identidad</span>
+            <h2>Confirma tus datos personales</h2>
+            <p>CURP localizada: <strong id="validated-curp-label"></strong> • <span id="curp-entity-badge"></span></p>
+          </div>
+
+          <div class="curp-info-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <p>Por tu seguridad, confirma que tu <strong>nombre completo</strong> y <strong>fecha de nacimiento</strong> coinciden con tu registro oficial.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-fullname">Nombre completo (como aparece en tu INE / CURP)</label>
+            <input type="text" id="confirm-fullname" placeholder="Ej. Juan Pérez García" required />
+          </div>
+
+          <div class="form-group">
+            <label>Selecciona tu fecha de nacimiento correcta</label>
+            <div class="choice-grid" id="birthdate-options" role="radiogroup" aria-label="Opciones de fecha de nacimiento"></div>
+          </div>
+
+          <div id="confirm-error" class="form-error" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="back-to-curp">Cambiar CURP</button>
+            <button type="submit" class="btn btn-cta btn-lg">Confirmar identidad</button>
+          </div>
+        </form>
+
+        <!-- Step 3: Contact & CLABE -->
+        <form id="details-form" class="verify-step" data-step="3" hidden novalidate>
+          <div class="verify-card-head">
+            <span class="section-tag">Paso 3 de 4 • ¿A dónde enviamos tu dinero?</span>
+            <h2>Completa tus datos de depósito</h2>
+            <p>Identidad confirmada para <strong id="confirmed-name-label"></strong>.</p>
+          </div>
+
+          <div class="two-cols">
+            <div class="form-group">
+              <label for="v-phone">Celular (10 dígitos)</label>
+              <input type="tel" id="v-phone" placeholder="55 1234 5678" maxlength="12" required />
+            </div>
+            <div class="form-group">
+              <label for="v-email">Correo electrónico</label>
+              <input type="email" id="v-email" placeholder="tu@correo.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="v-clabe">CLABE interbancaria (18 dígitos para SPEI)</label>
+            <input type="text" id="v-clabe" placeholder="012180001234567890" maxlength="18" required />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="v-terms" required />
+            <span>Acepto el Aviso de Privacidad, Términos y Condiciones y autorizo la consulta de mi historial crediticio.</span>
+          </label>
+
+          <div id="details-error" class="form-error" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="back-to-confirm">Atrás</button>
+            <button type="submit" class="btn btn-cta btn-lg">Ver mi oferta ahora</button>
+          </div>
+        </form>
+
+        <!-- Step 4: Approved / Pre-approved -->
+        <div class="verify-step" data-step="4" hidden>
+          <div class="success-box">
+            <div class="success-icon">✓</div>
+            <span class="section-tag">Pre-aprobación lista</span>
+            <h2>¡Felicidades, tu préstamo fue pre-aprobado!</h2>
+            <p id="final-approval-msg">
+              Hemos validado tu CURP, identidad y cuenta CLABE. Revisa tu correo y SMS para firmar tu contrato digital y recibir tu depósito vía SPEI.
+            </p>
+            <div class="approval-summary-box">
+              <div><span>Monto aprobado</span><strong id="final-amount">$5,000 MXN</strong></div>
+              <div><span>Plazo</span><strong id="final-term">6 meses</strong></div>
+              <div><span>Depósito estimado</span><strong>En 15 min (SPEI)</strong></div>
+            </div>
+            <a href="../index.html" class="btn btn-primary btn-block">Volver a la página principal</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credibility Seals -->
+      <div class="verify-trust-footer">
+        <div class="trust-seal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Cifrado SSL 256-bit
+        </div>
+        <div class="trust-seal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+          Consulta oficial RENAPO
+        </div>
+        <div class="trust-seal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Pagos directos vía SPEI Banxico
+        </div>
+        <div class="trust-seal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>
+          Cero anticipos ni comisiones ocultas
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <strong>SúperPeso México S.A.P.I. de C.V.</strong>
+      <div class="footer-mini-badges">
+        <span>SSL 256-bit</span>
+        <span>•</span>
+        <span>SPEI Banxico</span>
+        <span>•</span>
+        <span>LFPDPPP Protegido</span>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX. Cero anticipos ni comisiones por apertura. CAT promedio informativo: 14.2% sin IVA. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+  <script src="../js/solicitud.js"></script>
+</body>
+</html>
