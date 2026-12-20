@@ -138,6 +138,14 @@
             <div class="face-guide-frame" aria-hidden="true"></div>
             <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="face-placeholder-icon" id="face-placeholder-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <div class="scan-laser" id="scan-laser"></div>
+            <div class="liveness-guide" id="liveness-guide" hidden>
+              <span class="liveness-arrow left" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </span>
+              <span class="liveness-arrow right" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </span>
+            </div>
           </div>
           <div class="face-verified-overlay" id="face-verified-overlay" hidden>
             <div class="face-check-circle">
@@ -269,6 +277,7 @@
       const placeholderIcon = document.getElementById('face-placeholder-icon');
       const verifiedOverlay = document.getElementById('face-verified-overlay');
       const scanLaser = document.getElementById('scan-laser');
+      const livenessGuide = document.getElementById('liveness-guide');
       const analysisCanvas = document.getElementById('face-analysis-canvas');
       const aCtx = analysisCanvas.getContext('2d', { willReadFrequently: true });
 
@@ -314,6 +323,7 @@
         badgeEl.className = 'face-status-badge ok';
         badgeEl.textContent = 'Biometría aprobada ✓';
         if (scanLaser) scanLaser.hidden = true;
+        if (livenessGuide) livenessGuide.hidden = true;
         if (verifiedOverlay) verifiedOverlay.hidden = false;
 
         setTimeout(() => {
@@ -412,13 +422,15 @@
               }
 
               if (centeredFrames < 4) {
+                if (livenessGuide) livenessGuide.hidden = true;
                 scanProg.style.width = '35%';
                 scanInst.textContent = 'Mantén tu rostro centrado';
                 scanStatus.textContent = 'Analizando puntos faciales (478 landmarks)...';
               } else if (!livenessPassed) {
+                if (livenessGuide) livenessGuide.hidden = false;
                 scanProg.style.width = '70%';
                 scanInst.textContent = 'Parpadea o gira un poco la cabeza';
-                scanStatus.textContent = 'Prueba de vida en curso...';
+                scanStatus.textContent = 'Sigue las flechas para validar prueba de vida...';
               } else {
                 completeFacialVerification();
               }
