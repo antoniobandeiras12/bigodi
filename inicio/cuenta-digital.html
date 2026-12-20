@@ -282,12 +282,12 @@
           </div>
           <div class="form-group" id="other-bank-group" hidden>
             <label>Selecciona tu banco en México y su medio de recepción SPEI</label>
-            <div class="sp-dropdown is-open" id="other-bank-dropdown">
-              <button type="button" class="sp-dropdown-trigger" aria-expanded="true">
+            <div class="sp-dropdown" id="other-bank-dropdown">
+              <button type="button" class="sp-dropdown-trigger" aria-expanded="false">
                 <span class="sp-dd-label is-placeholder" id="other-bank-dd-label">Elige tu banco o fintech...</span>
                 <svg class="sp-dd-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
               </button>
-              <div class="sp-dropdown-menu bank-dd-scroll" id="other-bank-menu">
+              <div class="sp-dropdown-menu bank-dd-scroll" id="other-bank-menu" hidden>
                 <button type="button" class="sp-dd-item" data-bank="Citibanamex"><span>Citibanamex (Banamex)</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
                 <button type="button" class="sp-dd-item" data-bank="HSBC México"><span>HSBC México</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
                 <button type="button" class="sp-dd-item" data-bank="Scotiabank"><span>Scotiabank México</span><small class="bank-methods-tag">CLABE • Tarjeta</small></button>
@@ -532,20 +532,15 @@
         document.getElementById('p-curp').textContent = curp;
         document.getElementById('p-day').textContent = `Día ${dia} de cada mes`;
         document.getElementById('p-bank').textContent = bancoParam ? `${bancoParam} ••••${clabeParam.slice(-4)}` : 'Por definir en Retirar';
+        // Leave bank and account clean so the customer selects them manually
+        document.querySelectorAll('#bank-selector-grid .bank-card-btn').forEach((c) => c.classList.remove('selected'));
+        document.getElementById('other-bank-group').hidden = true;
+        document.getElementById('other-bank-dropdown').classList.remove('is-open');
+        document.getElementById('other-bank-menu').hidden = true;
+        document.getElementById('w-bank-name').value = '';
         if (clabeParam) {
           document.getElementById('w-account-num').value = clabeParam;
           if (typeof updateAccountCounter === 'function') updateAccountCounter();
-        }
-        if (bancoParam) {
-          document.getElementById('w-bank-name').value = bancoParam;
-          const matchingCard = Array.from(document.querySelectorAll('#bank-selector-grid .bank-card-btn'))
-            .find((b) => b.dataset.bank.toLowerCase() === bancoParam.toLowerCase());
-          if (matchingCard) {
-            matchingCard.classList.add('selected');
-          } else {
-            document.querySelector('#bank-selector-grid .bank-other-btn')?.classList.add('selected');
-            document.getElementById('other-bank-group').hidden = false;
-          }
         }
       };
 

@@ -5286,3 +5286,20 @@ html, body {
   border-radius: 999px;
   flex-shrink: 0;
 }
+
+/* Prevent mobile browser auto-zoom on input/select focus (requires >= 16px) */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea,
+  .form-group input,
+  .form-group select,
+  .triage-input,
+  .sp-dropdown-trigger {
+    font-size: 16px !important;
+  }
+}
+
+html {
+  touch-action: manipulation;
+}
