@@ -6919,3 +6919,58 @@ html {
   color: var(--primary) !important;
   box-shadow: 0 4px 12px rgba(26, 86, 219, 0.16);
 }
+
+/* Verified Face Success Overlay Animation */
+.face-verified-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 150, 105, 0.86);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  z-index: 5;
+  animation: spFadeUp 0.3s ease both;
+}
+
+.face-verified-overlay[hidden] {
+  display: none;
+}
+
+.face-check-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  animation: faceCheckPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.face-check-circle svg path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: drawCheck 0.45s 0.15s ease forwards;
+}
+
+.face-verified-overlay span {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+@keyframes faceCheckPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}

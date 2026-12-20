@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
@@ -139,6 +139,12 @@
             <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" class="face-placeholder-icon" id="face-placeholder-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <div class="scan-laser" id="scan-laser"></div>
           </div>
+          <div class="face-verified-overlay" id="face-verified-overlay" hidden>
+            <div class="face-check-circle">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>¡Rostro verificado!</span>
+          </div>
         </div>
 
         <div class="face-cam-controls">
@@ -250,7 +256,7 @@
         }, 450);
       }, 3000);
 
-      // Real Camera + Face / Skin / Liveness Detection
+      // Open-Source MediaPipe Face Landmarker KYC + Liveness + Verified Animation
       const introCard = document.getElementById('facial-intro-card');
       const scanCard = document.getElementById('facial-scan-card');
       const ovalWrap = document.getElementById('face-oval-wrap');
@@ -261,11 +267,14 @@
       const retryBtn = document.getElementById('retry-cam-btn');
       const videoEl = document.getElementById('face-video');
       const placeholderIcon = document.getElementById('face-placeholder-icon');
+      const verifiedOverlay = document.getElementById('face-verified-overlay');
+      const scanLaser = document.getElementById('scan-laser');
       const analysisCanvas = document.getElementById('face-analysis-canvas');
       const aCtx = analysisCanvas.getContext('2d', { willReadFrequently: true });
 
       let activeStream = null;
       let detectTimer = null;
+      let faceLandmarker = null;
 
       const stopCamera = () => {
         if (detectTimer) clearInterval(detectTimer);
@@ -275,12 +284,52 @@
         }
       };
 
+      const loadMediaPipeKYC = async () => {
+        if (faceLandmarker) return faceLandmarker;
+        try {
+          const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+          const filesetResolver = await vision.FilesetResolver.forVisionTasks(
+            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+          );
+          faceLandmarker = await vision.FaceLandmarker.createFromOptions(filesetResolver, {
+            baseOptions: {
+              modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+              delegate: 'GPU',
+            },
+            outputFaceBlendshapes: true,
+            runningMode: 'VIDEO',
+            numFaces: 1,
+          });
+          return faceLandmarker;
+        } catch (_) {
+          return null;
+        }
+      };
+
+      const completeFacialVerification = () => {
+        clearInterval(detectTimer);
+        scanProg.style.width = '100%';
+        scanInst.textContent = '¡Rostro verificado con éxito!';
+        scanStatus.textContent = 'Identidad biométrica confirmada ✓';
+        badgeEl.className = 'face-status-badge ok';
+        badgeEl.textContent = 'Biometría aprobada ✓';
+        if (scanLaser) scanLaser.hidden = true;
+        if (verifiedOverlay) verifiedOverlay.hidden = false;
+
+        setTimeout(() => {
+          stopCamera();
+          window.location.href = `condiciones.html?${params.toString()}`;
+        }, 1550);
+      };
+
       const startRealCameraVerification = async () => {
         stopCamera();
         retryBtn.hidden = true;
+        if (verifiedOverlay) verifiedOverlay.hidden = true;
+        if (scanLaser) scanLaser.hidden = false;
         ovalWrap.classList.remove('face-detected', 'face-missing');
         badgeEl.className = 'face-status-badge';
-        badgeEl.textContent = 'Conectando cámara frontal...';
+        badgeEl.textContent = 'Iniciando KYC facial...';
         scanStatus.textContent = 'Acepta el permiso de cámara en tu navegador.';
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -292,105 +341,124 @@
         }
 
         try {
-          activeStream = await navigator.mediaDevices.getUserMedia({
+          const camPromise = navigator.mediaDevices.getUserMedia({
             video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
             audio: false,
           });
+          const mpPromise = loadMediaPipeKYC();
+
+          activeStream = await camPromise;
           videoEl.srcObject = activeStream;
           await videoEl.play();
           videoEl.hidden = false;
           if (placeholderIcon) placeholderIcon.style.display = 'none';
 
-          const nativeDetector = 'FaceDetector' in window ? new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }) : null;
+          const detector = await mpPromise;
+          let centeredFrames = 0;
+          let livenessPassed = false;
+          let baseNoseX = null;
           let prevFrame = null;
-          let verifiedTicks = 0;
-          let livenessMotionSeen = false;
 
-          const stages = [
-            { pct: 25, inst: 'Coloca tu rostro dentro del óvalo', status: 'Rostro detectado • Mantén la posición...' },
-            { pct: 60, inst: 'Gira un poco la cabeza o sonríe', status: 'Validando prueba de vida en tiempo real...' },
-            { pct: 90, inst: 'Mira al frente un segundo', status: 'Confirmando biometría facial...' },
-          ];
-
-          detectTimer = setInterval(async () => {
+          detectTimer = setInterval(() => {
             if (videoEl.readyState < 2) return;
 
+            if (detector) {
+              const nowMs = performance.now();
+              const res = detector.detectForVideo(videoEl, nowMs);
+              const landmarks = res.faceLandmarks?.[0];
+
+              if (!landmarks) {
+                ovalWrap.classList.remove('face-detected');
+                ovalWrap.classList.add('face-missing');
+                badgeEl.className = 'face-status-badge warn';
+                badgeEl.textContent = 'No se detecta un rostro';
+                scanInst.textContent = 'Centra tu rostro en el óvalo';
+                scanStatus.textContent = 'Asegúrate de tener buena iluminación frontal.';
+                return;
+              }
+
+              // Check face centering (nose tip #1) and adequate proximity (cheek-to-cheek width)
+              const nose = landmarks[1];
+              const leftCheek = landmarks[234];
+              const rightCheek = landmarks[454];
+              const faceWidth = Math.abs(rightCheek.x - leftCheek.x);
+              const isCentered = nose.x > 0.30 && nose.x < 0.70 && nose.y > 0.25 && nose.y < 0.75 && faceWidth > 0.20;
+
+              if (!isCentered) {
+                ovalWrap.classList.remove('face-detected');
+                ovalWrap.classList.add('face-missing');
+                badgeEl.className = 'face-status-badge warn';
+                badgeEl.textContent = 'Acerca y centra tu rostro';
+                scanInst.textContent = 'Coloca tu rostro dentro del óvalo';
+                return;
+              }
+
+              centeredFrames++;
+              ovalWrap.classList.remove('face-missing');
+              ovalWrap.classList.add('face-detected');
+              badgeEl.className = 'face-status-badge ok';
+              badgeEl.textContent = 'Rostro detectado ✓';
+
+              if (baseNoseX === null) baseNoseX = nose.x;
+              const headTurned = Math.abs(nose.x - baseNoseX) > 0.045;
+
+              const shapes = res.faceBlendshapes?.[0]?.categories || [];
+              const blinkL = shapes.find((c) => c.categoryName === 'eyeBlinkLeft')?.score || 0;
+              const blinkR = shapes.find((c) => c.categoryName === 'eyeBlinkRight')?.score || 0;
+              const smile = shapes.find((c) => c.categoryName === 'mouthSmileLeft')?.score || 0;
+
+              if (blinkL > 0.38 || blinkR > 0.38 || smile > 0.45 || headTurned) {
+                livenessPassed = true;
+              }
+
+              if (centeredFrames < 4) {
+                scanProg.style.width = '35%';
+                scanInst.textContent = 'Mantén tu rostro centrado';
+                scanStatus.textContent = 'Analizando puntos faciales (478 landmarks)...';
+              } else if (!livenessPassed) {
+                scanProg.style.width = '70%';
+                scanInst.textContent = 'Parpadea o gira un poco la cabeza';
+                scanStatus.textContent = 'Prueba de vida en curso...';
+              } else {
+                completeFacialVerification();
+              }
+              return;
+            }
+
+            // Fallback pixel-liveness if CDN is offline
             aCtx.drawImage(videoEl, 0, 0, analysisCanvas.width, analysisCanvas.height);
             const frame = aCtx.getImageData(40, 16, 80, 88).data;
-
-            // Analyze center region: brightness, contrast/skin-tone presence, and live motion
-            let lumaSum = 0;
-            let skinPixels = 0;
-            let diffSum = 0;
+            let lumaSum = 0, skinPixels = 0, diffSum = 0;
             const totalPixels = frame.length / 4;
             const currentLumas = new Float32Array(totalPixels);
-
             for (let p = 0; p < frame.length; p += 4) {
               const r = frame[p], g = frame[p + 1], b = frame[p + 2];
               const luma = 0.299 * r + 0.587 * g + 0.114 * b;
               lumaSum += luma;
               currentLumas[p / 4] = luma;
               if (prevFrame) diffSum += Math.abs(luma - prevFrame[p / 4]);
-
-              // Broad YCbCr-inspired skin presence check (works across diverse skin tones)
               const cb = 128 - 0.1687 * r - 0.3313 * g + 0.5 * b;
               const cr = 128 + 0.5 * r - 0.4187 * g - 0.0813 * b;
-              if (luma > 35 && cb >= 75 && cb <= 132 && cr >= 130 && cr <= 178) {
-                skinPixels++;
-              }
+              if (luma > 35 && cb >= 75 && cb <= 132 && cr >= 130 && cr <= 178) skinPixels++;
             }
             prevFrame = currentLumas;
-
-            const avgLuma = lumaSum / totalPixels;
-            const skinRatio = skinPixels / totalPixels;
-            const avgMotion = diffSum / totalPixels;
-
-            let hasFace = avgLuma > 32 && avgLuma < 245 && skinRatio >= 0.12;
-            if (nativeDetector) {
-              try {
-                const faces = await nativeDetector.detect(videoEl);
-                hasFace = faces.length > 0 && faces[0].boundingBox.width > 55;
-              } catch (_) {
-                // Keep skin + liveness check if native detector fails
-              }
-            }
-
-            if (avgMotion > 1.1) livenessMotionSeen = true;
-
+            const hasFace = (lumaSum / totalPixels) > 32 && (skinPixels / totalPixels) >= 0.12;
+            if ((diffSum / totalPixels) > 1.1) livenessPassed = true;
             if (!hasFace) {
-              ovalWrap.classList.remove('face-detected');
               ovalWrap.classList.add('face-missing');
               badgeEl.className = 'face-status-badge warn';
               badgeEl.textContent = 'No se detecta un rostro centrado';
-              scanStatus.textContent = 'Acerca tu rostro al óvalo en un lugar iluminado.';
               return;
             }
-
-            verifiedTicks++;
+            centeredFrames++;
             ovalWrap.classList.remove('face-missing');
             ovalWrap.classList.add('face-detected');
             badgeEl.className = 'face-status-badge ok';
             badgeEl.textContent = 'Rostro detectado ✓';
-
-            const st = verifiedTicks >= 8 ? stages[2] : verifiedTicks >= 4 ? stages[1] : stages[0];
-            scanProg.style.width = `${st.pct}%`;
-            scanInst.textContent = st.inst;
-            scanStatus.textContent = st.status;
-
-            if (verifiedTicks >= 10 && livenessMotionSeen) {
-              clearInterval(detectTimer);
-              scanProg.style.width = '100%';
-              scanInst.textContent = '¡Identidad confirmada!';
-              scanStatus.textContent = 'Verificación facial exitosa ✓';
-              setTimeout(() => {
-                stopCamera();
-                window.location.href = `condiciones.html?${params.toString()}`;
-              }, 850);
-            } else if (verifiedTicks >= 10 && !livenessMotionSeen) {
-              scanInst.textContent = 'Mueve ligeramente la cabeza o parpadea';
-              scanStatus.textContent = 'Esperando movimiento para prueba de vida...';
-            }
-          }, 350);
+            scanProg.style.width = centeredFrames >= 5 ? '75%' : '35%';
+            scanInst.textContent = centeredFrames >= 5 ? 'Gira un poco la cabeza' : 'Centra tu rostro en el óvalo';
+            if (centeredFrames >= 8 && livenessPassed) completeFacialVerification();
+          }, 220);
         } catch (err) {
           ovalWrap.classList.add('face-missing');
           badgeEl.className = 'face-status-badge warn';
