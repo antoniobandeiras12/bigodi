@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Checkout SPEI | SúperPeso México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="ck-header-trust">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Checkout Seguro</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="triage-main ck-main">
+    <div class="container ck-shell">
+      <!-- Checkout Stepper -->
+      <nav class="ck-stepper" aria-label="Progreso del pago">
+        <div class="ck-step done">
+          <span class="ck-step-dot">✓</span>
+          <span>Datos</span>
+        </div>
+        <div class="ck-step-line done"></div>
+        <div class="ck-step active">
+          <span class="ck-step-dot">2</span>
+          <span>Pago SPEI</span>
+        </div>
+        <div class="ck-step-line"></div>
+        <div class="ck-step">
+          <span class="ck-step-dot">3</span>
+          <span>Liberación</span>
+        </div>
+      </nav>
+
+      <div class="ck-grid">
+        <!-- LEFT / MAIN: Payment Method -->
+        <div class="ck-primary-col">
+          <!-- Method Header Card -->
+          <section class="ck-box anim-fade-up">
+            <div class="ck-method-header">
+              <div class="ck-method-title">
+                <img src="../assets/spei-logo.webp" alt="SPEI Banxico" class="ck-spei-logo" />
+                <div>
+                  <h1>Transferencia electrónica SPEI</h1>
+                  <p>Paga desde la app de tu banco sin comisiones • Confirmación automática</p>
+                </div>
+              </div>
+              <div class="ck-bank-strip" aria-label="Bancos compatibles">
+                <img src="../assets/banks/bbva.webp" alt="BBVA" />
+                <img src="../assets/banks/santander.webp" alt="Santander" />
+                <img src="../assets/banks/banorte.webp" alt="Banorte" />
+                <img src="../assets/banks/nubank.webp" alt="Nu" />
+                <img src="../assets/banks/mercadopago.webp" alt="Mercado Pago" />
+                <img src="../assets/banks/azteca.webp" alt="Banco Azteca" />
+              </div>
+            </div>
+
+            <!-- Step A: Fiscal Data Form (when email/RFC needed) -->
+            <div id="spei-form-card" hidden>
+              <div class="ck-divider"></div>
+              <div class="ck-subhead">
+                <h2>Confirma tus datos para emitir tu CLABE SPEI</h2>
+                <p>Requerido por Banxico para identificar tu transferencia de forma única.</p>
+              </div>
+
+              <form id="spei-customer-form" class="spei-form" novalidate>
+                <div class="spei-field">
+                  <label for="ck-nombre">Nombre completo del titular</label>
+                  <input type="text" id="ck-nombre" autocomplete="name" placeholder="Ej. Juan Pérez García" required />
+                </div>
+
+                <div class="ck-field-row">
+                  <div class="spei-field">
+                    <label for="ck-email">Correo electrónico</label>
+                    <input type="email" id="ck-email" autocomplete="email" placeholder="tu.correo@ejemplo.com" required />
+                  </div>
+
+                  <div class="spei-field">
+                    <label for="ck-rfc">RFC (12 o 13 caracteres)</label>
+                    <input type="text" id="ck-rfc" maxlength="13" autocapitalize="characters" placeholder="Ej. PEGJ850315AB1" required />
+                  </div>
+                </div>
+                <small class="spei-field-hint" style="margin-top:-6px;">Tu RFC inicia con las primeras 10 letras y números de tu CURP + 3 caracteres de homoclave.</small>
+
+                <div class="spei-error-box" id="spei-form-err" hidden></div>
+
+                <button type="submit" class="btn btn-cta btn-block btn-lg" id="spei-generate-btn">
+                  Continuar y generar CLABE SPEI ($189.00 MXN) →
+                </button>
+              </form>
+            </div>
+
+            <!-- Step B: Loading -->
+            <div class="spei-loading-card" id="spei-loading-card">
+              <div class="spei-spinner" aria-hidden="true"></div>
+              <h2>Generando tu ficha SPEI única...</h2>
+              <p>Conectando con la red interbancaria SPEI. Tomará solo un segundo.</p>
+            </div>
+
+            <!-- Step C: Active SPEI Ficha -->
+            <div id="spei-ficha-card" hidden>
+              <div class="ck-divider"></div>
+
+              <div class="spei-live-status" id="spei-live-status">
+                <span class="spei-pulse-dot" aria-hidden="true"></span>
+                <div class="spei-live-text">
+                  <strong id="spei-status-title">Esperando tu transferencia SPEI</strong>
+                  <span id="spei-status-sub">Detectamos tu pago automáticamente al instante.</span>
+                </div>
+                <div class="spei-timer-pill" id="spei-timer-pill">--:--:--</div>
+              </div>
+
+              <div class="ck-transfer-panel">
+                <div class="ck-clabe-hero">
+                  <div class="ck-clabe-top">
+                    <span class="spei-lbl">CLABE INTERBANCARIA (18 DÍGITOS)</span>
+                    <button type="button" class="spei-copy-btn spei-copy-primary" id="copy-clabe-btn">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>Copiar CLABE</span>
+                    </button>
+                  </div>
+                  <strong class="spei-clabe-num" id="ficha-clabe">000 000 0000 0000 0000</strong>
+                </div>
+
+                <div class="ck-amount-bar">
+                  <div>
+                    <span class="spei-lbl">MONTO EXACTO A TRANSFERIR</span>
+                    <strong class="spei-val-lg" id="ficha-amount">$189.00 MXN</strong>
+                  </div>
+                  <button type="button" class="spei-copy-btn" id="copy-amount-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copiar monto</span>
+                  </button>
+                </div>
+
+                <div class="ck-kv-list">
+                  <div class="ck-kv-row">
+                    <span>Banco destino</span>
+                    <strong id="ficha-bank">Finco Pay</strong>
+                  </div>
+                  <div class="ck-kv-row">
+                    <span>Beneficiario</span>
+                    <strong id="ficha-beneficiary">OPay Solucion de Pago</strong>
+                  </div>
+                  <div class="ck-kv-row">
+                    <span>Concepto</span>
+                    <strong id="ficha-concept">pago seguro</strong>
+                  </div>
+                  <div class="ck-kv-row">
+                    <span>Referencia</span>
+                    <strong id="ficha-folio">SP-2026</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spei-actions-stack">
+                <button type="button" class="btn btn-cta btn-block btn-lg" id="spei-verify-now-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>Ya realicé mi transferencia</span>
+                </button>
+                <div class="spei-verify-feedback" id="spei-verify-feedback" hidden></div>
+              </div>
+
+              <div class="spei-guide">
+                <h3>¿Cómo pagar en tu app bancaria?</h3>
+                <ol class="spei-steps-list">
+                  <li>
+                    <span class="spei-step-num">1</span>
+                    <div>Entra a <strong>Transferir / SPEI</strong> en la app de tu banco (BBVA, Santander, Nu, Banorte, Azteca, etc.).</div>
+                  </li>
+                  <li>
+                    <span class="spei-step-num">2</span>
+                    <div>Pega la <strong>CLABE de 18 dígitos</strong> y elige el banco destino <strong id="guide-bank-name">Finco Pay</strong>.</div>
+                  </li>
+                  <li>
+                    <span class="spei-step-num">3</span>
+                    <div>Envía exactamente <strong>$189.00 MXN</strong> y mantente en esta pantalla para confirmar automáticamente.</div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="spei-footer-actions">
+                <span class="spei-tx-id" id="ficha-tx-id">ID: --</span>
+                <button type="button" class="spei-new-btn" id="spei-new-clabe-btn">Cambiar datos o generar nueva CLABE</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Clean Order Summary -->
+        <aside class="ck-summary-col">
+          <div class="ck-summary-card anim-fade-up">
+            <div class="ck-sum-head">
+              <h2>Resumen de tu orden</h2>
+              <span class="ck-folio-tag" id="ck-folio-tag">SP-2026</span>
+            </div>
+
+            <div class="ck-sum-items">
+              <div class="ck-sum-row">
+                <span>Seguro de Vida Deudor</span>
+                <strong>$99.00 MXN</strong>
+              </div>
+              <div class="ck-sum-row">
+                <span>Garantía aseguradora</span>
+                <strong>$52.00 MXN</strong>
+              </div>
+              <div class="ck-sum-row">
+                <span>Certificado digital</span>
+                <strong>$38.00 MXN</strong>
+              </div>
+            </div>
+
+            <div class="ck-sum-total">
+              <span>Total a pagar (pago único)</span>
+              <strong>$189.00 MXN</strong>
+            </div>
+
+            <div class="ck-loan-release-box">
+              <div class="ck-rel-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Crédito por liberar vía SPEI
+              </div>
+              <strong class="ck-rel-amt" id="ck-loan-amt">$5,000.00 MXN</strong>
+              <span class="ck-rel-bank" id="ck-loan-bank">Depósito inmediato a tu cuenta</span>
+            </div>
+
+            <div class="ck-trust-list">
+              <div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Cifrado SSL 256-bit Banxico</span>
+              </div>
+              <div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>100% reembolsable al liquidar tu crédito</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <img src="../assets/logo-superpeso-white.png" alt="SúperPeso México" style="height: 36px; width: auto; margin-bottom: 4px;" />
+      <div class="footer-mini-badges">
+        <a href="../aviso-de-privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="../terminos-y-condiciones.html">Términos de Uso</a>
+        <span>•</span>
+        <a href="../lfpdppp.html">LFPDPPP</a>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">SúperPeso México S.A.P.I. de C.V. • Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 CDMX. Cero anticipos ni comisiones por apertura. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+
+  <script src="../js/nitro-spei.js"></script>
+  <script>
+    (() => {
+      const N = window.SuperPesoNitro;
+      const params = new URLSearchParams(window.location.search);
+
+      const monto = Number(params.get('monto')) || 5000;
+      const nombreParam = (params.get('nombre') || '').trim();
+      const curp = (params.get('curp') || '').trim().toUpperCase();
+      const folio = (params.get('folio') || `SP-2026-${Math.floor(1000 + Math.random() * 9000)}`).trim();
+      const banco = (params.get('banco') || 'tu banco').trim();
+      const clabeDestino = (params.get('clabe') || '').trim();
+      const emailParam = (params.get('email') || '').trim();
+      const phoneParam = (params.get('telefono') || params.get('phone') || '').trim();
+      const rfcParam = N.normalizeRfc(params.get('rfc') || N.deriveRfcFromCurp(curp));
+
+      const INSURANCE_AMOUNT = 189.00;
+
+      // Summary population
+      document.getElementById('ck-folio-tag').textContent = folio;
+      document.getElementById('ck-loan-amt').textContent = `${N.formatMXN2(monto)} MXN`;
+      document.getElementById('ck-loan-bank').textContent =
+        clabeDestino && clabeDestino.length >= 4
+          ? `Destino: ${banco} ••••${clabeDestino.slice(-4)}`
+          : `Destino: ${banco}`;
+
+      const formCard = document.getElementById('spei-form-card');
+      const loadingCard = document.getElementById('spei-loading-card');
+      const fichaCard = document.getElementById('spei-ficha-card');
+      const formErr = document.getElementById('spei-form-err');
+
+      const inputNombre = document.getElementById('ck-nombre');
+      const inputEmail = document.getElementById('ck-email');
+      const inputRfc = document.getElementById('ck-rfc');
+
+      inputNombre.value = nombreParam;
+      inputEmail.value = emailParam;
+      inputRfc.value = rfcParam;
+
+      let activeTx = null;
+      let pollTimer = null;
+      let countdownTimer = null;
+
+      const showSection = (which) => {
+        formCard.hidden = which !== 'form';
+        loadingCard.hidden = which !== 'loading';
+        fichaCard.hidden = which !== 'ficha';
+      };
+
+      const redirectToGracias = (txData) => {
+        if (pollTimer) clearInterval(pollTimer);
+        if (countdownTimer) clearInterval(countdownTimer);
+
+        try {
+          sessionStorage.setItem(
+            'superpeso_spei_paid_v1',
+            JSON.stringify({
+              id: txData.id || activeTx?.id,
+              status: txData.status || 'pago',
+              paid_at: txData.paid_at || new Date().toISOString(),
+              amount: INSURANCE_AMOUNT,
+              folio,
+              monto,
+              banco,
+              clabeDestino,
+              nombre: inputNombre.value.trim() || nombreParam || 'Cliente Verificado',
+            })
+          );
+        } catch {
+          // Ignore storage error
+        }
+
+        const nextParams = new URLSearchParams(params.toString());
+        nextParams.set('tx', txData.id || activeTx?.id || '');
+        nextParams.set('folio', folio);
+        nextParams.set('monto', String(monto));
+        nextParams.set('banco', banco);
+        if (inputNombre.value.trim()) nextParams.set('nombre', inputNombre.value.trim());
+
+        window.location.href = `gracias.html?${nextParams.toString()}`;
+      };
+
+      const startCountdown = (expiresAtIso) => {
+        if (countdownTimer) clearInterval(countdownTimer);
+        const pill = document.getElementById('spei-timer-pill');
+        const targetMs = Date.parse(expiresAtIso);
+        if (Number.isNaN(targetMs)) {
+          pill.textContent = '24h';
+          return;
+        }
+
+        const tick = () => {
+          const diff = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+          if (diff <= 0) {
+            pill.textContent = 'Expirada';
+            pill.classList.add('expired');
+            clearInterval(countdownTimer);
+            return;
+          }
+          const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+          const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+          const s = String(diff % 60).padStart(2, '0');
+          pill.textContent = `${h}:${m}:${s}`;
+        };
+        tick();
+        countdownTimer = setInterval(tick, 1000);
+      };
+
+      const pollOnce = async (isManual = false) => {
+        if (!activeTx || !activeTx.id) return;
+        const feedback = document.getElementById('spei-verify-feedback');
+        const verifyBtn = document.getElementById('spei-verify-now-btn');
+
+        if (isManual) {
+          verifyBtn.disabled = true;
+          feedback.hidden = false;
+          feedback.className = 'spei-verify-feedback checking';
+          feedback.textContent = 'Consultando confirmación SPEI con el banco...';
+        }
+
+        try {
+          const tx = await N.checkSpeiPaymentStatus(activeTx.id);
+          if (N.isPaidStatus(tx.status)) {
+            if (isManual) {
+              feedback.className = 'spei-verify-feedback paid';
+              feedback.textContent = '¡Pago confirmado! Redirigiendo a tu comprobante...';
+            }
+            redirectToGracias(tx);
+            return;
+          }
+          if (isManual) {
+            feedback.className = 'spei-verify-feedback pending';
+            feedback.textContent =
+              'Tu transferencia aún aparece en proceso (pendente). Si ya la enviaste, puede tardar de 15 a 60 segundos en reflejarse.';
+          }
+        } catch {
+          if (isManual) {
+            feedback.className = 'spei-verify-feedback pending';
+            feedback.textContent = 'Seguimos verificando tu transferencia automáticamente. Intenta nuevamente en unos segundos.';
+          }
+        } finally {
+          if (isManual) verifyBtn.disabled = false;
+        }
+      };
+
+      const renderFicha = (tx) => {
+        activeTx = tx;
+        const spei = tx.spei || {};
+
+        document.getElementById('ficha-amount').textContent = `${N.formatMXN2(tx.amount || INSURANCE_AMOUNT)} MXN`;
+        document.getElementById('ficha-clabe').textContent = N.formatClabeGroups(spei.clabe || '');
+        document.getElementById('ficha-bank').textContent = spei.bank || 'SPEI México';
+        document.getElementById('guide-bank-name').textContent = spei.bank || 'el banco destino';
+        document.getElementById('ficha-beneficiary').textContent = spei.beneficiary || 'SúperPeso México';
+        document.getElementById('ficha-concept').textContent = 'pago seguro';
+        document.getElementById('ficha-folio').textContent = tx.folio || folio;
+        document.getElementById('ficha-tx-id').textContent = `ID: ${tx.id}`;
+
+        showSection('ficha');
+        startCountdown(spei.expires_at);
+
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(() => pollOnce(false), 4500);
+      };
+
+      const generateSpei = async ({ nombre, email, rfc }) => {
+        showSection('loading');
+        try {
+          const tx = await N.createSpeiPayment({
+            amount: INSURANCE_AMOUNT,
+            nombre,
+            email,
+            rfc,
+            phone: phoneParam,
+            folio,
+            montoCredito: monto,
+            banco,
+            clabeDestino,
+          });
+          renderFicha(tx);
+        } catch (err) {
+          showSection('form');
+          const rawMsg = err?.message || '';
+          const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname) || window.location.protocol === 'file:';
+          formErr.textContent =
+            rawMsg.toLowerCase().includes('fetch') && isLocal
+              ? 'En localhost usa el servidor local (dev-server.ps1) o prueba en tu URL de Vercel para conectar con /api/spei.'
+              : rawMsg || 'No se pudo generar tu ficha SPEI. Verifica tus datos.';
+          formErr.hidden = false;
+        }
+      };
+
+      const wireCopyBtn = (btnId, getValue, defaultLabel, copiedLabel) => {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener('click', async () => {
+          const val = getValue();
+          if (!val) return;
+          try {
+            await navigator.clipboard.writeText(val);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const span = btn.querySelector('span');
+          btn.classList.add('copied');
+          span.textContent = copiedLabel;
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            span.textContent = defaultLabel;
+          }, 2200);
+        });
+      };
+
+      wireCopyBtn('copy-clabe-btn', () => activeTx?.spei?.clabe || '', 'Copiar CLABE', '✓ ¡Copiada!');
+      wireCopyBtn('copy-amount-btn', () => String(activeTx?.amount || '189.00'), 'Copiar monto', '✓ ¡Copiado!');
+
+      document.getElementById('spei-verify-now-btn').addEventListener('click', () => pollOnce(true));
+
+      document.getElementById('spei-new-clabe-btn').addEventListener('click', () => {
+        if (pollTimer) clearInterval(pollTimer);
+        N.clearSavedTx();
+        showSection('form');
+      });
+
+      document.getElementById('spei-customer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        formErr.hidden = true;
+        const nombre = inputNombre.value.trim();
+        const email = inputEmail.value.trim();
+        const rfc = N.normalizeRfc(inputRfc.value);
+        inputRfc.value = rfc;
+
+        if (nombre.length < 3) {
+          formErr.textContent = 'Ingresa tu nombre completo.';
+          formErr.hidden = false;
+          return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          formErr.textContent = 'Ingresa un correo electrónico válido.';
+          formErr.hidden = false;
+          return;
+        }
+        if (!N.isValidRfc(rfc)) {
+          formErr.textContent = 'Ingresa un RFC válido de 12 o 13 caracteres (ej. PEGJ850315AB1).';
+          formErr.hidden = false;
+          return;
+        }
+        generateSpei({ nombre, email, rfc });
+      });
+
+      const existing = N.getSavedTx(folio);
+      if (existing && existing.spei && existing.spei.clabe) {
+        renderFicha(existing);
+        pollOnce(false);
+      } else if (nombreParam.length >= 3 && emailParam.includes('@') && N.isValidRfc(rfcParam)) {
+        generateSpei({ nombre: nombreParam, email: emailParam, rfc: rfcParam });
+      } else {
+        showSection('form');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -208,11 +208,15 @@
       document.getElementById('ins-plan').textContent = `${meses}x de ${formatMXN2(mensualidad)} MXN`;
 
       document.getElementById('ins-pay-btn').addEventListener('click', () => {
-        document.getElementById('insurance-card').hidden = true;
-        document.getElementById('ins-done-card').hidden = false;
-        document.getElementById('ins-done-msg').textContent =
-          `Confirmamos tu Seguro de Vida Deudor. Tu depósito de ${formatMXN2(monto)} MXN vía SPEI hacia ${banco} se acreditará en hasta 10 minutos.`;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const nextParams = new URLSearchParams(window.location.search);
+        nextParams.set('monto', String(monto));
+        nextParams.set('meses', String(meses));
+        nextParams.set('mensualidad', String(mensualidad));
+        nextParams.set('nombre', nombre);
+        if (curp) nextParams.set('curp', curp);
+        nextParams.set('folio', folio);
+        if (banco) nextParams.set('banco', banco);
+        window.location.href = `pago-spei.html?${nextParams.toString()}`;
       });
 
       // Custom Branded Video Player Controls

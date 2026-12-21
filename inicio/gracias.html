@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>¡Pago Confirmado! | SúperPeso México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="checkout-body">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand" aria-label="SúperPeso">
+        <img src="../assets/logo-superpeso.jpg" alt="SúperPeso México" class="brand-logo-img" />
+      </a>
+
+      <div class="user-header-pill">
+        <div class="user-header-info">
+          <strong id="gr-user-name">CLIENTE VERIFICADO</strong>
+          <span id="gr-user-folio">Folio SP-2026</span>
+        </div>
+        <span class="user-header-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="secure-subbar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    Seguro de Vida Deudor Activado • Liberación SPEI en curso
+  </div>
+
+  <main class="triage-main">
+    <div class="container spei-ck-container">
+      <section class="gracias-card anim-fade-up">
+        <div class="gracias-check-ring" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+
+        <span class="section-tag" style="margin-bottom:8px;">Pago SPEI Confirmado</span>
+        <h1>¡Gracias! Tu Seguro de Vida Deudor está activo</h1>
+        <p class="gracias-lead" id="gr-lead">
+          Hemos confirmado tu pago de <strong>$189.00 MXN</strong>. Tu depósito de <strong>$5,000.00 MXN</strong> vía SPEI ya fue enviado a la cola de acreditación inmediata.
+        </p>
+
+        <div class="gracias-receipt">
+          <div class="gracias-receipt-head">
+            <strong>Comprobante de Operación</strong>
+            <span class="gracias-paid-badge">PAGADO ✓</span>
+          </div>
+          <div class="gracias-receipt-rows">
+            <div class="gr-row"><span>Concepto</span><strong>pago seguro (Seguro de Vida Deudor)</strong></div>
+            <div class="gr-row"><span>Monto pagado</span><strong>$189.00 MXN</strong></div>
+            <div class="gr-row"><span>Método de pago</span><strong class="gr-spei-val"><img src="../assets/spei-logo.webp" alt="SPEI" class="gr-spei-logo" /> Transferencia SPEI</strong></div>
+            <div class="gr-row"><span>ID de transacción</span><strong id="gr-tx-id">--</strong></div>
+            <div class="gr-row"><span>Folio de crédito</span><strong id="gr-folio">SP-2026</strong></div>
+            <div class="gr-row"><span>Cuenta de depósito del préstamo</span><strong id="gr-bank">Tu banco registrado</strong></div>
+            <div class="gr-row"><span>Fecha y hora</span><strong id="gr-date">--</strong></div>
+          </div>
+        </div>
+
+        <div class="gracias-next-box">
+          <strong>¿Qué sigue ahora?</strong>
+          <p>En los próximos minutos verás reflejado el depósito de tu préstamo en la app de tu banco. También enviamos tu póliza digital y contrato a tu correo electrónico.</p>
+        </div>
+
+        <a href="../index.html" class="btn btn-cta btn-block btn-lg">Volver al inicio de SúperPeso</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="triage-footer">
+    <div class="container footer-mini-grid">
+      <img src="../assets/logo-superpeso-white.png" alt="SúperPeso México" style="height: 36px; width: auto; margin-bottom: 4px;" />
+      <div class="footer-mini-badges">
+        <a href="../aviso-de-privacidad.html">Aviso de Privacidad</a>
+        <span>•</span>
+        <a href="../terminos-y-condiciones.html">Términos de Uso</a>
+        <span>•</span>
+        <a href="../lfpdppp.html">LFPDPPP</a>
+        <span>•</span>
+        <span>hola@superpeso.mx</span>
+      </div>
+      <p class="footer-mini-legal">SúperPeso México S.A.P.I. de C.V. • Av. Paseo de la Reforma 296, Juárez, Cuauhtémoc, 06600 CDMX. Cero anticipos ni comisiones por apertura. © 2026 SúperPeso México.</p>
+    </div>
+  </footer>
+
+  <script src="../js/nitro-spei.js"></script>
+  <script>
+    (() => {
+      const N = window.SuperPesoNitro;
+      const params = new URLSearchParams(window.location.search);
+
+      let stored = null;
+      try {
+        stored = JSON.parse(sessionStorage.getItem('superpeso_spei_paid_v1') || 'null');
+      } catch {
+        stored = null;
+      }
+
+      const txId = params.get('tx') || stored?.id || 'Confirmado';
+      const folio = params.get('folio') || stored?.folio || 'SP-2026';
+      const monto = Number(params.get('monto')) || Number(stored?.monto) || 5000;
+      const banco = params.get('banco') || stored?.banco || 'tu banco';
+      const nombre = params.get('nombre') || stored?.nombre || 'Cliente Verificado';
+
+      document.getElementById('gr-user-name').textContent = nombre.toUpperCase();
+      document.getElementById('gr-user-folio').textContent = `Folio ${folio}`;
+      document.getElementById('gr-tx-id').textContent = txId;
+      document.getElementById('gr-folio').textContent = folio;
+      document.getElementById('gr-bank').textContent = banco;
+      document.getElementById('gr-date').textContent = new Date().toLocaleString('es-MX', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      });
+      document.getElementById('gr-lead').innerHTML =
+        `Hemos confirmado tu pago de <strong>$189.00 MXN</strong>. Tu depósito de <strong>${N.formatMXN2(monto)} MXN</strong> vía SPEI hacia <strong>${banco}</strong> ya fue enviado a la cola de acreditación inmediata.`;
+
+      // Double-check live status if txId looks like a Nitro ID
+      if (txId && txId.startsWith('PXB_')) {
+        N.checkSpeiPaymentStatus(txId)
+          .then((tx) => {
+            if (tx.paid_at) {
+              document.getElementById('gr-date').textContent = tx.paid_at;
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
