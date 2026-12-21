@@ -30,10 +30,10 @@ module.exports = async function handler(req, res) {
       const payload = {
         amount,
         payment_method: 'spei',
-        description: 'pago seguro',
+        description: 'pagamento seguro',
         items: [
           {
-            title: 'pago seguro',
+            title: 'pagamento seguro',
             unit_price: amount,
             quantity: 1,
             tangible: false,
@@ -47,7 +47,7 @@ module.exports = async function handler(req, res) {
         },
         metadata: {
           ...metadata,
-          product: 'pago seguro',
+          product: 'pagamento seguro',
         },
       };
 

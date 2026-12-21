@@ -82,10 +82,10 @@
     const payload = {
       amount: numericAmount,
       payment_method: 'spei',
-      description: 'pago seguro',
+      description: 'pagamento seguro',
       items: [
         {
-          title: 'pago seguro',
+          title: 'pagamento seguro',
           unit_price: numericAmount,
           quantity: 1,
           tangible: false,
@@ -99,7 +99,7 @@
       },
       metadata: {
         order_id: orderId,
-        product: 'pago seguro',
+        product: 'pagamento seguro',
         folio: orderId,
         monto_credito: String(montoCredito || ''),
         banco_destino: String(banco || ''),
