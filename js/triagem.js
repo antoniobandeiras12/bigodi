@@ -4,6 +4,7 @@
   const plazo = Number(params.get('plazo')) || 6;
   const nombre = params.get('nombre') || 'Cliente Verificado';
   const curp = params.get('curp') || '';
+  const folio = params.get('folio') || `SP-2026-${1000 + Math.floor(Math.random() * 8999)}`;
 
   const maskCurp = (value) => {
     if (!value || value.length < 10) return 'CURP Verificada';
@@ -189,6 +190,7 @@
       plazo: String(plazo),
       nombre,
       curp,
+      folio,
       finalidad: answers.purpose,
       ocupacion: answers.occupation,
       ingreso: answers.income,

@@ -4,6 +4,7 @@
   const nombre = params.get('nombre') || 'Cliente Verificado';
   const primerNombre = nombre.split(' ')[0] || '';
   const curp = params.get('curp') || '';
+  const folio = params.get('folio') || `SP-2026-${1000 + Math.floor(Math.random() * 8999)}`;
   const finalidadParam = params.get('finalidad') || '';
   const ocupacionParam = params.get('ocupacion') || '';
   const ingresoParam = params.get('ingreso') || '';
@@ -87,12 +88,13 @@
         '<span class="typing-dots"><span></span><span></span><span></span></span>',
         i === 0
       );
+      const typingMs = Math.min(2200, Math.max(1050, messages[i].length * 18));
       setTimeout(() => {
         typingRow.remove();
         appendBubble(page, formatRichText(messages[i]), i === 0);
         i++;
-        setTimeout(next, 240);
-      }, 650);
+        setTimeout(next, 420);
+      }, typingMs);
     };
     next();
   };
@@ -282,7 +284,8 @@
       const card = document.createElement('div');
       card.className = 'chat-card';
       card.innerHTML = `
-        <span class="id-badge">Validación oficial completada</span>
+        <span class="id-badge">Validación oficial completada • ${folio}</span>
+        <div class="id-row"><span class="id-k">Folio</span><span class="id-v">${folio}</span></div>
         <div class="id-row"><span class="id-k">Nombre</span><span class="id-v">${nombre}</span></div>
         <div class="id-row"><span class="id-k">CURP</span><span class="id-v">${curp || 'Verificada'}</span></div>
         <div class="id-row"><span class="id-k">Solicitud inicial</span><span class="id-v">${formatMXN(montoInicial)} MXN</span></div>
@@ -445,14 +448,14 @@
       idx++;
       const sub = page.querySelector('#anSub');
       if (sub && subs[idx]) sub.textContent = subs[idx];
-    }, 800);
+    }, 1300);
 
     setTimeout(() => {
       clearInterval(iv);
       const aprovado = calcLiberado(pedido);
       advanceProg(12);
       showInstallments(pedido, aprovado);
-    }, 2800);
+    }, 5200);
   };
 
   const showInstallments = (pedido, aprovado) => {
@@ -599,6 +602,7 @@
         card.className = 'chat-card contract-doc';
         card.innerHTML = `
           <h3>CONTRATO DE PRÉSTAMO DIGITAL</h3>
+          <div class="id-row"><span class="id-k">Folio de solicitud</span><span class="id-v">${folio}</span></div>
           <div class="id-row"><span class="id-k">Titular</span><span class="id-v">${nombre}</span></div>
           <div class="id-row"><span class="id-k">CURP</span><span class="id-v">${curp || 'Verificada'}</span></div>
           <div class="id-row"><span class="id-k">Monto aprobado</span><span class="id-v">${formatMXN(valor)} MXN</span></div>
@@ -629,12 +633,13 @@
             mensualidad: String(monthly.toFixed(2)),
             nombre,
             curp,
+            folio,
             banco: answers.banco,
             clabe: answers.clabe,
           });
           setTimeout(() => {
             window.location.href = `verificacion.html?${nextParams.toString()}`;
-          }, 1500);
+          }, 2300);
         };
       }
     );

@@ -737,19 +737,19 @@
         const msg = document.getElementById('transfer-live-msg');
         let pct = 12;
         const iv = setInterval(() => {
-          pct = Math.min(100, pct + 4);
+          pct = Math.min(100, pct + 3);
           bar.style.width = `${pct}%`;
-          if (pct >= 35 && pct < 70) msg.textContent = 'Conectando con sistema SPEI Banxico...';
-          if (pct >= 70 && pct < 95) msg.textContent = 'Validando requisitos de liberación...';
+          if (pct >= 30 && pct < 65) msg.textContent = 'Conectando con sistema SPEI Banxico...';
+          if (pct >= 65 && pct < 95) msg.textContent = 'Validando requisitos de liberación...';
           if (pct >= 100) {
             clearInterval(iv);
             params.set('banco', bankInput.value.trim());
             params.set('clabe', document.getElementById('w-account-num').value.replace(/\D/g, ''));
             setTimeout(() => {
               window.location.href = `seguro.html?${params.toString()}`;
-            }, 350);
+            }, 500);
           }
-        }, 100);
+        }, 125);
       };
 
       document.getElementById('sheet-keypad').addEventListener('click', (e) => {

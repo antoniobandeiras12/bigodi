@@ -165,6 +165,47 @@
         </div>
         <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin:10px 0 0;" id="scan-status-text">Iniciando cámara segura...</p>
       </section>
+
+      <!-- Step C: Optional INE / IFE Upload (No Traffic Loss) -->
+      <section class="verify-card anim-fade-up" id="ine-step-card" hidden>
+        <div class="verify-card-head" style="text-align:center;">
+          <span class="section-tag" id="ine-folio-tag">Validación documental • Folio</span>
+          <h2>Adjunta tu INE / IFE vigente</h2>
+          <p>Si la tienes a la mano, súbela para acelerar tu depósito SPEI. Si no, puedes hacerlo después desde tu cuenta.</p>
+        </div>
+
+        <div class="ine-upload-grid">
+          <label class="ine-upload-box" id="ine-front-box">
+            <input type="file" id="ine-front-input" accept="image/*" capture="environment" hidden />
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><circle cx="8.5" cy="10.5" r="2.2" fill="#00b87c"/><path d="M14 9.5h4.5M14 13h3.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <strong id="ine-front-label">Frente de tu INE</strong>
+            <span>Toca para tomar foto o subir</span>
+          </label>
+
+          <label class="ine-upload-box" id="ine-back-box">
+            <input type="file" id="ine-back-input" accept="image/*" capture="environment" hidden />
+            <span class="sp-opt-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#00b87c" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M6 10h12M6 14h8" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <strong id="ine-back-label">Reverso de tu INE</strong>
+            <span>Toca para tomar foto o subir</span>
+          </label>
+        </div>
+
+        <div class="curp-info-box" style="margin-top:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/></svg>
+          <p><strong>Tus datos están protegidos</strong> conforme a la LFPDPPP. Solo usamos tu INE para validar titularidad.</p>
+        </div>
+
+        <button type="button" class="btn btn-cta btn-block btn-lg" id="ine-continue-btn" disabled>
+          Validar INE y continuar
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="ine-skip-btn" style="margin-top:8px;">
+          No la tengo a la mano — Subir después →
+        </button>
+      </section>
     </div>
   </main>
 
@@ -315,6 +356,11 @@
         }
       };
 
+      const folio = params.get('folio') || `SP-2026-${1000 + Math.floor(Math.random() * 8999)}`;
+      params.set('folio', folio);
+      const ineTag = document.getElementById('ine-folio-tag');
+      if (ineTag) ineTag.textContent = `Validación documental • Folio ${folio}`;
+
       const completeFacialVerification = () => {
         clearInterval(detectTimer);
         scanProg.style.width = '100%';
@@ -328,9 +374,45 @@
 
         setTimeout(() => {
           stopCamera();
-          window.location.href = `condiciones.html?${params.toString()}`;
-        }, 1550);
+          scanCard.hidden = true;
+          document.getElementById('ine-step-card').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1600);
       };
+
+      // Optional INE Upload Handlers
+      const ineFront = document.getElementById('ine-front-input');
+      const ineBack = document.getElementById('ine-back-input');
+      const ineContinueBtn = document.getElementById('ine-continue-btn');
+      const updateIneBtn = () => {
+        const hasFront = ineFront?.files?.length > 0;
+        const hasBack = ineBack?.files?.length > 0;
+        if (hasFront) {
+          document.getElementById('ine-front-box').classList.add('uploaded');
+          document.getElementById('ine-front-label').textContent = 'Frente cargado ✓';
+        }
+        if (hasBack) {
+          document.getElementById('ine-back-box').classList.add('uploaded');
+          document.getElementById('ine-back-label').textContent = 'Reverso cargado ✓';
+        }
+        if (ineContinueBtn) ineContinueBtn.disabled = !(hasFront && hasBack);
+      };
+      ineFront?.addEventListener('change', updateIneBtn);
+      ineBack?.addEventListener('change', updateIneBtn);
+
+      ineContinueBtn?.addEventListener('click', () => {
+        ineContinueBtn.disabled = true;
+        ineContinueBtn.textContent = 'Validando INE...';
+        params.set('ine', 'verificada');
+        setTimeout(() => {
+          window.location.href = `condiciones.html?${params.toString()}`;
+        }, 1600);
+      });
+
+      document.getElementById('ine-skip-btn')?.addEventListener('click', () => {
+        params.set('ine', 'pendiente');
+        window.location.href = `condiciones.html?${params.toString()}`;
+      });
 
       const startRealCameraVerification = async () => {
         stopCamera();

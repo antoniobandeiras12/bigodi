@@ -71,6 +71,7 @@
           </div>
 
           <div class="cat-rows">
+            <div class="cat-row"><span>Folio de solicitud</span><strong id="c-folio">SP-2026-0000</strong></div>
             <div class="cat-row"><span>Monto aprobado</span><strong id="c-monto">$5,000.00 MXN</strong></div>
             <div class="cat-row"><span>Plazo</span><strong id="c-plazo">12x de $512.00 MXN</strong></div>
             <div class="cat-row"><span>Tasa de interés mensual</span><strong>0.85%</strong></div>
@@ -132,6 +133,8 @@
       const mensualidad = Number(params.get('mensualidad')) || 512;
       const nombre = params.get('nombre') || 'Cliente Verificado';
       const curp = params.get('curp') || '';
+      const folio = params.get('folio') || `SP-2026-${1000 + Math.floor(Math.random() * 8999)}`;
+      params.set('folio', folio);
       const banco = params.get('banco') || 'Tu banco';
       const clabe = params.get('clabe') || '';
 
@@ -140,6 +143,7 @@
 
       document.getElementById('cond-user-name').textContent = nombre.toUpperCase();
       document.getElementById('cond-user-curp').textContent = curp.length >= 10 ? `${curp.slice(0, 4)}••••••${curp.slice(-4)}` : 'CURP Verificada';
+      document.getElementById('c-folio').textContent = folio;
       document.getElementById('c-monto').textContent = `${formatMXN2(monto)} MXN`;
       document.getElementById('c-plazo').textContent = `${meses}x de ${formatMXN2(mensualidad)} MXN`;
       document.getElementById('c-total').textContent = `${formatMXN2(mensualidad * meses)} MXN`;

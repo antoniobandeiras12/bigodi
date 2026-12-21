@@ -41,9 +41,9 @@
     <div class="container ins-page-container">
       <section class="ins-shell anim-fade-up" id="insurance-card">
         <div class="ins-top-header">
-          <span class="id-badge">
+          <span class="id-badge" id="ins-folio-badge">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
-            Crédito Pre-Aprobado
+            Crédito Aprobado • Folio SP-2026
           </span>
           <h1>Finaliza la contratación de tu <span style="color:var(--primary)">Seguro de Vida Deudor</span></h1>
           <p>Último requisito para liberar tu transferencia inmediata vía SPEI</p>
@@ -194,10 +194,13 @@
       const mensualidad = Number(params.get('mensualidad')) || 512;
       const nombre = params.get('nombre') || 'Cliente Verificado';
       const curp = params.get('curp') || '';
+      const folio = params.get('folio') || 'SP-2026-4810';
       const banco = params.get('banco') || 'tu banco';
 
       const formatMXN2 = (v) =>
         new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
+      document.getElementById('ins-folio-badge').innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Crédito Aprobado • Folio ${folio}`;
 
       document.getElementById('s-user-name').textContent = nombre.toUpperCase();
       document.getElementById('s-user-curp').textContent = curp.length >= 10 ? `${curp.slice(0, 4)}••••••${curp.slice(-4)}` : 'CURP Verificada';

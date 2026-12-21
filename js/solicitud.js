@@ -68,8 +68,10 @@
       return response.json();
     }
 
-    // Modo demostración local: decodifica fecha de nacimiento, sexo y estado desde la CURP.
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    // Modo demostración local: simula consulta realista (~2.2s) al RENAPO
+    await new Promise((resolve) => setTimeout(resolve, 1100));
+    if (curpSubmitBtn) curpSubmitBtn.textContent = 'Validando registro oficial...';
+    await new Promise((resolve) => setTimeout(resolve, 1100));
     const fechaNacimiento = extractBirthDateFromCurp(curp);
     const entidadCodigo = curp.slice(11, 13);
     return {
@@ -246,12 +248,15 @@
 
     confirmError.hidden = true;
     confirmedName = document.getElementById('confirm-fullname').value.trim();
+    const folioNum = 1000 + (curpRecord.curp.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 8999);
+    const folio = `SP-2026-${folioNum}`;
 
     const nextQuery = new URLSearchParams({
       monto: String(monto),
       plazo: String(plazo),
       curp: curpRecord.curp,
       nombre: confirmedName,
+      folio,
     });
     window.location.href = `triagem.html?${nextQuery.toString()}`;
   });
