@@ -68,10 +68,10 @@
       return response.json();
     }
 
-    // Modo demostración local: simula consulta realista (~2.2s) al RENAPO
-    await new Promise((resolve) => setTimeout(resolve, 1100));
+    // Modo demostración local: simula consulta realista (~2.8s) al RENAPO
+    await new Promise((resolve) => setTimeout(resolve, 1400));
     if (curpSubmitBtn) curpSubmitBtn.textContent = 'Validando registro oficial...';
-    await new Promise((resolve) => setTimeout(resolve, 1100));
+    await new Promise((resolve) => setTimeout(resolve, 1400));
     const fechaNacimiento = extractBirthDateFromCurp(curp);
     const entidadCodigo = curp.slice(11, 13);
     return {

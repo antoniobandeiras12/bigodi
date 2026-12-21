@@ -176,21 +176,21 @@
 
         <div class="ine-upload-grid">
           <label class="ine-upload-box" id="ine-front-box">
-            <input type="file" id="ine-front-input" accept="image/*" capture="environment" hidden />
+            <input type="file" id="ine-front-input" accept="image/*,.pdf" hidden />
             <span class="sp-opt-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#1a56db" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><circle cx="8.5" cy="10.5" r="2.2" fill="#00b87c"/><path d="M14 9.5h4.5M14 13h3.5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <strong id="ine-front-label">Frente de tu INE</strong>
-            <span>Toca para tomar foto o subir</span>
+            <span>Elige foto, archivo PDF o cámara</span>
           </label>
 
           <label class="ine-upload-box" id="ine-back-box">
-            <input type="file" id="ine-back-input" accept="image/*" capture="environment" hidden />
+            <input type="file" id="ine-back-input" accept="image/*,.pdf" hidden />
             <span class="sp-opt-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#00b87c" opacity="0.14" stroke="#1a56db" stroke-width="1.8"/><path d="M6 10h12M6 14h8" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <strong id="ine-back-label">Reverso de tu INE</strong>
-            <span>Toca para tomar foto o subir</span>
+            <span>Elige foto, archivo PDF o cámara</span>
           </label>
         </div>
 
@@ -377,7 +377,7 @@
           scanCard.hidden = true;
           document.getElementById('ine-step-card').hidden = false;
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 1600);
+        }, 2000);
       };
 
       // Optional INE Upload Handlers
@@ -402,11 +402,11 @@
 
       ineContinueBtn?.addEventListener('click', () => {
         ineContinueBtn.disabled = true;
-        ineContinueBtn.textContent = 'Validando INE...';
+        ineContinueBtn.textContent = 'Validando nitidez y datos de tu INE...';
         params.set('ine', 'verificada');
         setTimeout(() => {
           window.location.href = `condiciones.html?${params.toString()}`;
-        }, 1600);
+        }, 2800);
       });
 
       document.getElementById('ine-skip-btn')?.addEventListener('click', () => {

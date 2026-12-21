@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8" />
@@ -737,7 +737,7 @@
         const msg = document.getElementById('transfer-live-msg');
         let pct = 12;
         const iv = setInterval(() => {
-          pct = Math.min(100, pct + 3);
+          pct = Math.min(100, pct + 2);
           bar.style.width = `${pct}%`;
           if (pct >= 30 && pct < 65) msg.textContent = 'Conectando con sistema SPEI Banxico...';
           if (pct >= 65 && pct < 95) msg.textContent = 'Validando requisitos de liberación...';
@@ -747,9 +747,9 @@
             params.set('clabe', document.getElementById('w-account-num').value.replace(/\D/g, ''));
             setTimeout(() => {
               window.location.href = `seguro.html?${params.toString()}`;
-            }, 500);
+            }, 600);
           }
-        }, 125);
+        }, 95);
       };
 
       document.getElementById('sheet-keypad').addEventListener('click', (e) => {

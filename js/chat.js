@@ -448,14 +448,14 @@
       idx++;
       const sub = page.querySelector('#anSub');
       if (sub && subs[idx]) sub.textContent = subs[idx];
-    }, 1300);
+    }, 1600);
 
     setTimeout(() => {
       clearInterval(iv);
       const aprovado = calcLiberado(pedido);
       advanceProg(12);
       showInstallments(pedido, aprovado);
-    }, 5200);
+    }, 6400);
   };
 
   const showInstallments = (pedido, aprovado) => {
